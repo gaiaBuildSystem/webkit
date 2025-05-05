@@ -1,9 +1,9 @@
-wpewebkit (2.48.1-2) UNRELEASED; urgency=high
+wpewebkit (2.48.1-2) unstable; urgency=high
 
   * debian/rules:
     - Build with -mbranch-protection=pac-ret on arm64 (see #1104703).
 
- -- Alberto Garcia <berto@igalia.com>  Mon, 05 May 2025 16:02:40 +0200
+ -- Alberto Garcia <berto@igalia.com>  Mon, 05 May 2025 17:28:28 +0200
 
 wpewebkit (2.48.1-1) unstable; urgency=high
 
