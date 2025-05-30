@@ -1,6 +1,7 @@
-wpewebkit (2.48.3-1) UNRELEASED; urgency=medium
+wpewebkit (2.48.3-1) unstable; urgency=high
 
   * New upstream release.
+    - This fixes a crash in Skia, see #1106164.
 
  -- Alberto Garcia <berto@igalia.com>  Fri, 30 May 2025 10:14:05 +0200
 
