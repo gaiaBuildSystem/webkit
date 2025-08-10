@@ -1,12 +1,18 @@
-wpewebkit (2.48.5-1) UNRELEASED; urgency=medium
+wpewebkit (2.48.5-1) unstable; urgency=high
 
   * New upstream release.
+  * The WPE WebKit security advisory WSA-2025-0005 lists the following
+    security fixes in the latest versions of WPE WebKit:
+    - CVE-2025-24189 (fixed in 2.48.0).
+    - CVE-2025-31273, CVE-2025-31278, CVE-2025-43211, CVE-2025-43212,
+      CVE-2025-43216, CVE-2025-43227, CVE-2025-43228, CVE-2025-43240,
+      CVE-2025-43265, CVE-2025-6558 (fixed in 2.48.5).
   * debian/upstream/signing-key.asc:
     - Update upstream's PGP keyring.
   * debian/patches/fix-ftbfs-armv7.patch:
     - Fix arm build.
 
- -- Alberto Garcia <berto@igalia.com>  Sun, 10 Aug 2025 14:45:49 +0200
+ -- Alberto Garcia <berto@igalia.com>  Sun, 10 Aug 2025 18:19:22 +0200
 
 wpewebkit (2.48.3-1) unstable; urgency=high
 
