@@ -1,6 +1,8 @@
 wpewebkit (2.48.5-1) UNRELEASED; urgency=medium
 
   * New upstream release.
+  * debian/upstream/signing-key.asc:
+    - Update upstream's PGP keyring.
 
  -- Alberto Garcia <berto@igalia.com>  Sun, 10 Aug 2025 14:45:49 +0200
 
