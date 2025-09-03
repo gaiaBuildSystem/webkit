@@ -1,6 +1,7 @@
 wpewebkit (2.48.6-1) UNRELEASED; urgency=medium
 
   * New upstream release.
+  * Drop fix-ftbfs-armv7.patch.
 
  -- Alberto Garcia <berto@igalia.com>  Wed, 03 Sep 2025 21:06:31 +0200
 
