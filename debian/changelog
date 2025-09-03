@@ -1,4 +1,4 @@
-wpewebkit (2.48.6-1) UNRELEASED; urgency=medium
+wpewebkit (2.48.6-1) unstable; urgency=medium
 
   * New upstream release.
   * Drop fix-ftbfs-armv7.patch.
