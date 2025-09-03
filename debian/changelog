@@ -2,6 +2,10 @@ wpewebkit (2.48.6-1) UNRELEASED; urgency=medium
 
   * New upstream release.
   * Drop fix-ftbfs-armv7.patch.
+  * Stop supporting non-SSE2 i386 CPUs since SSE2 is required starting
+    from trixie.
+    - Drop dont-detect-sse2.patch.
+    - Enable the JIT again and disable CLoop.
 
  -- Alberto Garcia <berto@igalia.com>  Wed, 03 Sep 2025 21:06:31 +0200
 
