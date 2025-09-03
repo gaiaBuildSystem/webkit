@@ -6,6 +6,7 @@ wpewebkit (2.48.6-1) UNRELEASED; urgency=medium
     from trixie.
     - Drop dont-detect-sse2.patch.
     - Enable the JIT again and disable CLoop.
+  * Enable clang in all release architectures.
 
  -- Alberto Garcia <berto@igalia.com>  Wed, 03 Sep 2025 21:06:31 +0200
 
