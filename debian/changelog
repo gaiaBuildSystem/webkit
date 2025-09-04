@@ -1,3 +1,11 @@
+wpewebkit (2.48.6-2) UNRELEASED; urgency=medium
+
+  * Disable clang in mips64el, it still fails with "error in backend:
+    failed to perform tail call elimination on a call site marked
+    musttail".
+
+ -- Alberto Garcia <berto@igalia.com>  Thu, 04 Sep 2025 10:50:04 +0200
+
 wpewebkit (2.48.6-1) unstable; urgency=medium
 
   * New upstream release.
