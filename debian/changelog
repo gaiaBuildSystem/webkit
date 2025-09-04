@@ -1,4 +1,4 @@
-wpewebkit (2.48.6-2) UNRELEASED; urgency=medium
+wpewebkit (2.48.6-2) unstable; urgency=medium
 
   * Disable clang in mips64el, it still fails with "error in backend:
     failed to perform tail call elimination on a call site marked
