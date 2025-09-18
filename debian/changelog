@@ -5,6 +5,8 @@ wpewebkit (2.50.0-1) UNRELEASED; urgency=medium
   * Refresh all patches.
   * debian/patches/fix-ftbfs-s390x.patch:
     - Fix FTBFS in s390x (WebKit bug #298308).
+  * debian/patches/fix-ftbfs-i386.patch:
+    - Fix FTBFS in i386 (WebKit bug #299018).
   * debian/libwpewebkit-2.0-1.symbols:
     - Update symbols.
   * Stop building the transitional packages for forky.
