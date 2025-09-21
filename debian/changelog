@@ -1,3 +1,9 @@
+wpewebkit (2.50.0-1) UNRELEASED; urgency=medium
+
+  * New upstream release.
+
+ -- Alberto Garcia <berto@igalia.com>  Sun, 21 Sep 2025 21:05:30 +0200
+
 wpewebkit (2.48.6-2) unstable; urgency=medium
 
   * Disable clang in mips64el, it still fails with "error in backend:
