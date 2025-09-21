@@ -5,6 +5,7 @@ wpewebkit (2.50.0-1) UNRELEASED; urgency=medium
   * Refresh all patches.
   * debian/libwpewebkit-2.0-1.symbols:
     - Update symbols.
+  * Stop building the transitional packages for forky.
 
  -- Alberto Garcia <berto@igalia.com>  Sun, 21 Sep 2025 21:05:30 +0200
 
