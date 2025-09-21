@@ -844,6 +844,7 @@ libWPEWebKit-2.0.so.1 libwpewebkit-2.0-1 #MINVER#
  webkit_web_view_get_page_id@Base 2.24.1
  webkit_web_view_get_session_state@Base 2.24.1
  webkit_web_view_get_settings@Base 2.24.1
+ webkit_web_view_get_theme_color@Base 2.50.0
  webkit_web_view_get_title@Base 2.24.1
  webkit_web_view_get_tls_info@Base 2.24.1
  webkit_web_view_get_type@Base 2.24.1
