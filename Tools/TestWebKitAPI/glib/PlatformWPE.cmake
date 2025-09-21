@@ -25,3 +25,7 @@ list(APPEND WebKitGLibAPITestsCore_LIBRARIES
 list(APPEND WebKitGLibAPITest_LIBRARIES
     WebKit::WPEToolingBackends
 )
+
+if (ENABLE_WPE_PLATFORM)
+    add_subdirectory(WPEPlatform)
+endif ()
