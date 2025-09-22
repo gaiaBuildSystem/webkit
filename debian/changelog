@@ -12,6 +12,8 @@ wpewebkit (2.50.0-1) UNRELEASED; urgency=medium
     - Update source-is-missing overrides.
   * debian/control:
     - Remove redundant "Rules-Requires-Root: no" field.
+    - Remove build dependencies on libgirepository1.0-dev, libglib2.0-doc
+      and libsoup-3.0-doc.
 
  -- Alberto Garcia <berto@igalia.com>  Sun, 21 Sep 2025 21:05:30 +0200
 
