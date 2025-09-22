@@ -12,6 +12,8 @@ wpewebkit (2.50.0-1) UNRELEASED; urgency=medium
   * Stop building the transitional packages for forky.
   * debian/source/lintian-overrides:
     - Update source-is-missing overrides.
+  * debian/libwpewebkit-2.0-1.lintian-overrides:
+    - Remove file, 'library-not-linked-against-libc' is now unused.
   * debian/control:
     - Remove redundant "Rules-Requires-Root: no" field.
     - Remove build dependencies on libgirepository1.0-dev, libglib2.0-doc
