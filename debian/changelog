@@ -1,4 +1,4 @@
-wpewebkit (2.50.0-2) UNRELEASED; urgency=medium
+wpewebkit (2.50.0-2) unstable; urgency=high
 
   * Force gcc-14 in mips64el because gcc 15 fails with an internal
     compiler error (#1116217) and clang is not an option ("failed to
