@@ -26,6 +26,15 @@ ifneq (,$(filter $(DEB_HOST_ARCH),amd64 arm64 armel armhf i386 ppc64el riscv64 s
 	   -DCMAKE_CXX_COMPILER=clang++
 endif
 
+# GCC 15 fails in mips64el with an internal compiler error.
+# (Clang also fails with "failed to perform tail call elimination").
+# https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1116217
+ifneq (,$(filter $(DEB_HOST_ARCH),mips64el))
+	EXTRA_CMAKE_ARGUMENTS += \
+	   -DCMAKE_C_COMPILER=gcc-14 \
+	   -DCMAKE_CXX_COMPILER=g++-14
+endif
+
 # Sacrifice speed in order to make it more likely resource limits
 # won't be hit.
 ifeq ($(DEB_BUILD_ARCH_BITS),32)
