@@ -59,11 +59,6 @@ ifneq (,$(filter $(DEB_HOST_ARCH),arm64))
 	CXXFLAGS := $(patsubst -mbranch-protection=%,-mbranch-protection=pac-ret,$(CXXFLAGS))
 endif
 
-# https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1085312
-ifneq (,$(filter $(DEB_HOST_ARCH),loong64))
-	EXTRA_CMAKE_ARGUMENTS += -DUSE_SKIA=OFF
-endif
-
 # https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1101547
 ifneq (,$(filter $(DEB_HOST_ARCH),alpha))
 	CPPFLAGS += -mlarge-data -mlarge-text

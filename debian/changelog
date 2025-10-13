@@ -4,6 +4,9 @@ wpewebkit (2.50.1-1) UNRELEASED; urgency=medium
   * Drop fix-ftbfs-i386.patch and fix-ftbfs-s390x.patch.
   * debian/control:
     - Enable the bubblewrap sandbox in loong64.
+  * debian/rules:
+    - Enable Skia in loong64, it builds fine with GCC 15.2.0 (but not with
+      clang 19: "neon.h: error: _Float16 is not supported on this target")
 
  -- Alberto Garcia <berto@igalia.com>  Mon, 13 Oct 2025 17:24:28 +0200
 
