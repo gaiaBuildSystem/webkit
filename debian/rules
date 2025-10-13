@@ -35,10 +35,16 @@ ifneq (,$(filter $(DEB_HOST_ARCH),mips64el))
 	   -DCMAKE_CXX_COMPILER=g++-14
 endif
 
+# The WebKit build scripts look at the CPU to detect the architecture.
+# This is a problem if we e.g. build for i386 on an amd64 machine.
+# Forcing a 32-bit build solves this.
+ifeq ($(DEB_HOST_ARCH_BITS),32)
+	EXTRA_CMAKE_ARGUMENTS += -DFORCE_32BIT=ON
+endif
+
 # Sacrifice speed in order to make it more likely resource limits
 # won't be hit.
 ifeq ($(DEB_BUILD_ARCH_BITS),32)
-	EXTRA_CMAKE_ARGUMENTS += -DFORCE_32BIT=ON
 	LDFLAGS += -Wl,--no-keep-memory
 endif
 

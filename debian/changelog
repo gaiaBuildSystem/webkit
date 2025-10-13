@@ -9,6 +9,9 @@ wpewebkit (2.50.1-1) UNRELEASED; urgency=medium
       clang 19: "neon.h: error: _Float16 is not supported on this target")
     - Stop using -DDEBUG_FISSION=OFF, this is already disabled by
       default if developer mode is not enabled (WebKit bug #252679).
+    - Use DEB_HOST_ARCH_BITS instead of DEB_BUILD_ARCH_BITS to detect if
+      we're making a 32-bit build. This won't make a difference in
+      practice but it's the correct way to do it.
 
  -- Alberto Garcia <berto@igalia.com>  Mon, 13 Oct 2025 17:24:28 +0200
 
