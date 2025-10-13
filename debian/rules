@@ -50,9 +50,6 @@ CXXFLAGS := $(CXXFLAGS:-g=-g1)
 # https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=949621
 LDFLAGS += -Wl,--reduce-memory-overheads
 
-# Don't build with -gsplit-dwarf (see #1016936)
-EXTRA_CMAKE_ARGUMENTS += -DDEBUG_FISSION=OFF
-
 # https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1104703
 ifneq (,$(filter $(DEB_HOST_ARCH),arm64))
 	CFLAGS := $(patsubst -mbranch-protection=%,-mbranch-protection=pac-ret,$(CFLAGS))
