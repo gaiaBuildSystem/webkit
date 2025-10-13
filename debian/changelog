@@ -1,6 +1,7 @@
 wpewebkit (2.50.1-1) UNRELEASED; urgency=medium
 
   * New upstream release.
+  * Drop fix-ftbfs-i386.patch and fix-ftbfs-s390x.patch.
 
  -- Alberto Garcia <berto@igalia.com>  Mon, 13 Oct 2025 17:24:28 +0200
 

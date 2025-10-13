@@ -1,5 +1,3 @@
 fix-ftbfs-sparc64.patch
 fix-ftbfs-x32.patch
 fix-ftbfs-riscv64.patch
-fix-ftbfs-s390x.patch
-fix-ftbfs-i386.patch
