@@ -1,3 +1,9 @@
+wpewebkit (2.50.1-1) UNRELEASED; urgency=medium
+
+  * New upstream release.
+
+ -- Alberto Garcia <berto@igalia.com>  Mon, 13 Oct 2025 17:24:28 +0200
+
 wpewebkit (2.50.0-2) unstable; urgency=high
 
   * Force gcc-14 in mips64el because gcc 15 fails with an internal
