@@ -123,6 +123,8 @@ override_dh_install-indep:
 override_dh_shlibdeps:
 	dh_shlibdeps -XMiniBrowser
 
+# Release tarballs don't ship the files needed to run tests
 override_dh_auto_test:
 
+# dwz breaks the build (#1016936 and #1081000)
 override_dh_dwz:
