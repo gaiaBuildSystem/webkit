@@ -7,6 +7,8 @@ wpewebkit (2.50.2-1) UNRELEASED; urgency=medium
       packages.
   * debian/patches/fix-link-error.patch:
     - Cherry pick build fix for 2.50.2.
+  * debian/patches/fix-crash.patch:
+    - Cherry pick crash fix.
 
  -- Alberto Garcia <berto@igalia.com>  Thu, 20 Nov 2025 15:46:48 +0100
 
