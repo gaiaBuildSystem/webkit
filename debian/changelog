@@ -5,6 +5,8 @@ wpewebkit (2.50.2-1) UNRELEASED; urgency=medium
     - Stop overriding dh_builddeb, running it in parallel used to be a
       problem when we were building without -g1 and had very large debug
       packages.
+  * debian/patches/fix-link-error.patch:
+    - Cherry pick build fix for 2.50.2.
 
  -- Alberto Garcia <berto@igalia.com>  Thu, 20 Nov 2025 15:46:48 +0100
 
