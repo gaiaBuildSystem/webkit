@@ -126,7 +126,6 @@ Multi-Arch: foreign
 Depends: ${misc:Depends}
 Breaks: libwpewebkit-1.0-doc (<< 2.42.5-2~)
 Replaces: libwpewebkit-1.0-doc (<< 2.42.5-2~)
-Suggests: devhelp
 Description: Web content engine for embedded devices - documentation
  WebKit is a modern web engine that is able to display content such as
  HTML, SVG, XML, and others. It also supports DOM, XMLHttpRequest,
