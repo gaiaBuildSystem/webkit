@@ -1,11 +1,11 @@
-wpewebkit (2.50.3-1) UNRELEASED; urgency=medium
+wpewebkit (2.50.3-1) unstable; urgency=high
 
   * New upstream release.
   * Drop fix-crash.patch and fix-link-error.patch.
   * debian/control:
     - Stop suggesting devhelp, it's going to be removed from Debian.
 
- -- Alberto Garcia <berto@igalia.com>  Thu, 04 Dec 2025 10:16:52 +0100
+ -- Alberto Garcia <berto@igalia.com>  Thu, 04 Dec 2025 15:31:44 +0100
 
 wpewebkit (2.50.2-1) unstable; urgency=medium
 
