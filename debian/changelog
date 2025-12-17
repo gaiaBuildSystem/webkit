@@ -1,6 +1,8 @@
 wpewebkit (2.50.4-1) UNRELEASED; urgency=medium
 
   * New upstream release.
+  * Use clang-19 on armhf since the build fails with versions 20 and 21
+    (WebKit bug #290167).
 
  -- Alberto Garcia <berto@igalia.com>  Wed, 17 Dec 2025 02:15:05 +0100
 

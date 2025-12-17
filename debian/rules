@@ -20,10 +20,18 @@ DH_GENCONTROL_ARGS =
 
 # Skia strongly recommends using clang
 # https://skia.org/docs/user/build/#supported-and-preferred-compilers
-ifneq (,$(filter $(DEB_HOST_ARCH),amd64 arm64 armel armhf i386 ppc64el riscv64 s390x))
+ifneq (,$(filter $(DEB_HOST_ARCH),amd64 arm64 armel i386 ppc64el riscv64 s390x))
 	EXTRA_CMAKE_ARGUMENTS += \
 	   -DCMAKE_C_COMPILER=clang \
 	   -DCMAKE_CXX_COMPILER=clang++
+endif
+
+# The armhf build fails with clang 20 and 21
+# https://bugs.webkit.org/show_bug.cgi?id=290167
+ifneq (,$(filter $(DEB_HOST_ARCH),armhf))
+	EXTRA_CMAKE_ARGUMENTS += \
+	   -DCMAKE_C_COMPILER=clang-19 \
+	   -DCMAKE_CXX_COMPILER=clang++-19
 endif
 
 # GCC 15 fails in mips64el with an internal compiler error.
