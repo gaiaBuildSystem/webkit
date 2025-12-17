@@ -1,4 +1,4 @@
-wpewebkit (2.50.4-1) UNRELEASED; urgency=medium
+wpewebkit (2.50.4-1) unstable; urgency=high
 
   * New upstream release.
   * Use clang-19 on armhf since the build fails with versions 20 and 21
