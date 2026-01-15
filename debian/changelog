@@ -3,6 +3,9 @@ wpewebkit (2.50.4-2) UNRELEASED; urgency=medium
   * debian/control.in:
     - Build depend on libxml2-utils. glib-compile-resources uses xmllint
       (Jeremy Bícha).
+  * debian/rules:
+    - Build with -no-integrated-cpp to further reduce memory usage on some
+      32-bit architectures (#1125347).
 
  -- Alberto Garcia <berto@igalia.com>  Mon, 29 Dec 2025 13:37:25 +0100
 

@@ -56,6 +56,12 @@ ifeq ($(DEB_BUILD_ARCH_BITS),32)
 	LDFLAGS += -Wl,--no-keep-memory
 endif
 
+# Additional flags to reduce memory usage on some 32-bit
+# architectures (#1125347).
+ifneq (,$(filter $(DEB_HOST_ARCH),hppa m68k powerpc sh4))
+	CPPFLAGS += -no-integrated-cpp
+endif
+
 # The debug packages produced by webkit are huge and cause problems in
 # most buildds. Use -g1 in all architectures to make them smaller.
 CFLAGS := $(CFLAGS:-g=-g1)
