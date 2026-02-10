@@ -1,5 +1,6 @@
-wpewebkit (2.50.4-2) UNRELEASED; urgency=medium
+wpewebkit (2.50.5-1) UNRELEASED; urgency=medium
 
+  * New upstream release.
   * debian/control.in:
     - Build depend on libxml2-utils. glib-compile-resources uses xmllint
       (Jeremy Bícha).
