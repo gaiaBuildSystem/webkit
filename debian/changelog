@@ -6,6 +6,7 @@ wpewebkit (2.50.5-1) UNRELEASED; urgency=medium
       (Jeremy Bícha).
     - Remove "Priority: optional" field, this is now redundant (Debian
       policy 4.7.3).
+    - Update Standards-Version to 4.7.3.
   * debian/rules:
     - Build with -no-integrated-cpp to further reduce memory usage on some
       32-bit architectures (#1125347).
