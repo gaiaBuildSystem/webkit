@@ -1,6 +1,5 @@
 Source: wpewebkit
 Section: libs
-Priority: optional
 Maintainer: Debian WebKit Maintainers <pkg-webkit-maintainers@lists.alioth.debian.org>
 Uploaders: Alberto Garcia <berto@igalia.com>
 Build-Depends: dpkg-dev (>= 1.22.5), debhelper-compat (= 13),
