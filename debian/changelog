@@ -1,4 +1,4 @@
-wpewebkit (2.50.5-1) UNRELEASED; urgency=medium
+wpewebkit (2.50.5-1) unstable; urgency=medium
 
   * New upstream release.
   * debian/control:
@@ -13,7 +13,7 @@ wpewebkit (2.50.5-1) UNRELEASED; urgency=medium
     - Use gcc on armhf instead of clang-19 (Closes: #1124054).
   * Update copyright years.
 
- -- Alberto Garcia <berto@igalia.com>  Mon, 29 Dec 2025 13:37:25 +0100
+ -- Alberto Garcia <berto@igalia.com>  Tue, 10 Feb 2026 11:09:29 +0100
 
 wpewebkit (2.50.4-1) unstable; urgency=high
 
