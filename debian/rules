@@ -28,15 +28,6 @@ ifneq (,$(filter $(DEB_HOST_ARCH),amd64 arm64 armel i386 ppc64el riscv64 s390x))
 	   -DCMAKE_CXX_COMPILER=clang++
 endif
 
-# GCC 15 fails in mips64el with an internal compiler error.
-# (Clang also fails with "failed to perform tail call elimination").
-# https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1116217
-ifneq (,$(filter $(DEB_HOST_ARCH),mips64el))
-	EXTRA_CMAKE_ARGUMENTS += \
-	   -DCMAKE_C_COMPILER=gcc-14 \
-	   -DCMAKE_CXX_COMPILER=g++-14
-endif
-
 # The WebKit build scripts look at the CPU to detect the architecture.
 # This is a problem if we e.g. build for i386 on an amd64 machine.
 # Forcing a 32-bit build solves this.
