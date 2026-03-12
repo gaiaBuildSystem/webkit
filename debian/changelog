@@ -1,5 +1,6 @@
-wpewebkit (2.50.5-2) UNRELEASED; urgency=medium
+wpewebkit (2.50.6-1) UNRELEASED; urgency=medium
 
+  * New upstream release.
   * Remove build dependency on gcc-14 and all other references to
     mips64el, as it has been removed from Debian (Closes: #1129516).
 
