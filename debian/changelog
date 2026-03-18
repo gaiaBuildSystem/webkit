@@ -10,6 +10,8 @@ wpewebkit (2.52.0-1) UNRELEASED; urgency=medium
     - Update symbols.
   * debian/patches/fix-string-cast.patch:
     - Fix build failure.
+  * debian/source/lintian-overrides:
+    - Update source-is-missing overrides.
 
  -- Alberto Garcia <berto@igalia.com>  Wed, 18 Mar 2026 17:14:18 +0100
 
