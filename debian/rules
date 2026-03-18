@@ -47,6 +47,12 @@ ifneq (,$(filter $(DEB_HOST_ARCH),armhf hppa m68k powerpc sh4))
 	CPPFLAGS += -no-integrated-cpp
 endif
 
+# Try to reduce memory usage even more. This significantly increases
+# the build time, so use only when strictly needed.
+ifneq (,$(filter $(DEB_HOST_ARCH),x32))
+	CPPFLAGS += --param ggc-min-expand=10
+endif
+
 # The debug packages produced by webkit are huge and cause problems in
 # most buildds. Use -g1 in all architectures to make them smaller.
 CFLAGS := $(CFLAGS:-g=-g1)

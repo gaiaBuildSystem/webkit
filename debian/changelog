@@ -1,6 +1,8 @@
 wpewebkit (2.52.0-1) UNRELEASED; urgency=medium
 
   * New upstream release.
+  * debian/rules:
+    - Use --param ggc-min-expand=10 on x32 to reduce memory usage.
 
  -- Alberto Garcia <berto@igalia.com>  Wed, 18 Mar 2026 17:14:18 +0100
 
