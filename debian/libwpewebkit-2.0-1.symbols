@@ -200,12 +200,15 @@ libWPEWebKit-2.0.so.1 libwpewebkit-2.0-1 #MINVER#
  webkit_context_menu_get_item_at_position@Base 2.24.1
  webkit_context_menu_get_items@Base 2.24.1
  webkit_context_menu_get_n_items@Base 2.24.1
+ webkit_context_menu_get_position@Base 2.52.0
  webkit_context_menu_get_type@Base 2.24.1
  webkit_context_menu_get_user_data@Base 2.24.1
  webkit_context_menu_insert@Base 2.24.1
  webkit_context_menu_item_get_gaction@Base 2.24.1
+ webkit_context_menu_item_get_gaction_target@Base 2.52.0
  webkit_context_menu_item_get_stock_action@Base 2.24.1
  webkit_context_menu_item_get_submenu@Base 2.24.1
+ webkit_context_menu_item_get_title@Base 2.52.0
  webkit_context_menu_item_get_type@Base 2.24.1
  webkit_context_menu_item_is_separator@Base 2.24.1
  webkit_context_menu_item_new_from_gaction@Base 2.24.1
@@ -346,6 +349,11 @@ libWPEWebKit-2.0.so.1 libwpewebkit-2.0-1 #MINVER#
  webkit_hit_test_result_get_link_uri@Base 2.24.1
  webkit_hit_test_result_get_media_uri@Base 2.24.1
  webkit_hit_test_result_get_type@Base 2.24.1
+ webkit_image_as_bytes@Base 2.52.0
+ webkit_image_get_height@Base 2.52.0
+ webkit_image_get_stride@Base 2.52.0
+ webkit_image_get_type@Base 2.52.0
+ webkit_image_get_width@Base 2.52.0
  webkit_input_hints_get_type@Base 2.28.0
  webkit_input_method_context_filter_key_event@Base 2.28.0
  webkit_input_method_context_get_input_hints@Base 2.28.0
@@ -579,6 +587,7 @@ libWPEWebKit-2.0.so.1 libwpewebkit-2.0-1 #MINVER#
  webkit_settings_get_javascript_can_access_clipboard@Base 2.24.1
  webkit_settings_get_javascript_can_open_windows_automatically@Base 2.24.1
  webkit_settings_get_load_icons_ignoring_image_load_setting@Base 2.24.1
+ webkit_settings_get_math_font_family@Base 2.52.0
  webkit_settings_get_media_content_types_requiring_hardware_support@Base 2.30.0
  webkit_settings_get_media_playback_allows_inline@Base 2.24.1
  webkit_settings_get_media_playback_requires_user_gesture@Base 2.24.1
@@ -638,6 +647,7 @@ libWPEWebKit-2.0.so.1 libwpewebkit-2.0-1 #MINVER#
  webkit_settings_set_javascript_can_access_clipboard@Base 2.24.1
  webkit_settings_set_javascript_can_open_windows_automatically@Base 2.24.1
  webkit_settings_set_load_icons_ignoring_image_load_setting@Base 2.24.1
+ webkit_settings_set_math_font_family@Base 2.52.0
  webkit_settings_set_media_content_types_requiring_hardware_support@Base 2.30.0
  webkit_settings_set_media_playback_allows_inline@Base 2.24.1
  webkit_settings_set_media_playback_requires_user_gesture@Base 2.24.1
@@ -653,6 +663,8 @@ libWPEWebKit-2.0.so.1 libwpewebkit-2.0-1 #MINVER#
  webkit_settings_set_zoom_text_only@Base 2.24.1
  webkit_snapshot_error_get_type@Base 2.24.1
  webkit_snapshot_error_quark@Base 2.24.1
+ webkit_snapshot_options_get_type@Base 2.52.0
+ webkit_snapshot_region_get_type@Base 2.52.0
  webkit_tls_errors_policy_get_type@Base 2.24.1
  webkit_uri_for_display@Base 2.24.1
  webkit_uri_request_get_http_headers@Base 2.24.1
@@ -768,9 +780,54 @@ libWPEWebKit-2.0.so.1 libwpewebkit-2.0-1 #MINVER#
  webkit_web_context_set_web_process_extensions_initialization_user_data@Base 2.39.91
  webkit_web_editor_get_page@Base 2.24.1
  webkit_web_editor_get_type@Base 2.24.1
+ webkit_web_extension_error_get_type@Base 2.52.0
+ webkit_web_extension_error_quark@Base 2.52.0
+ webkit_web_extension_get_action_icon@Base 2.52.0
+ webkit_web_extension_get_all_requested_match_patterns@Base 2.52.0
+ webkit_web_extension_get_default_locale@Base 2.52.0
+ webkit_web_extension_get_display_action_label@Base 2.52.0
+ webkit_web_extension_get_display_description@Base 2.52.0
+ webkit_web_extension_get_display_name@Base 2.52.0
+ webkit_web_extension_get_display_short_name@Base 2.52.0
+ webkit_web_extension_get_display_version@Base 2.52.0
+ webkit_web_extension_get_has_background_content@Base 2.52.0
+ webkit_web_extension_get_has_commands@Base 2.52.0
+ webkit_web_extension_get_has_content_modification_rules@Base 2.52.0
+ webkit_web_extension_get_has_injected_content@Base 2.52.0
+ webkit_web_extension_get_has_options_page@Base 2.52.0
+ webkit_web_extension_get_has_override_new_tab_page@Base 2.52.0
+ webkit_web_extension_get_has_persistent_background_content@Base 2.52.0
+ webkit_web_extension_get_icon@Base 2.52.0
+ webkit_web_extension_get_manifest_version@Base 2.52.0
+ webkit_web_extension_get_optional_permission_match_patterns@Base 2.52.0
+ webkit_web_extension_get_optional_permissions@Base 2.52.0
+ webkit_web_extension_get_path@Base 2.52.0
+ webkit_web_extension_get_requested_permission_match_patterns@Base 2.52.0
+ webkit_web_extension_get_requested_permissions@Base 2.52.0
+ webkit_web_extension_get_type@Base 2.52.0
+ webkit_web_extension_get_version@Base 2.52.0
  webkit_web_extension_match_pattern_error_get_type@Base 2.48.0
  webkit_web_extension_match_pattern_error_quark@Base 2.48.0
+ webkit_web_extension_match_pattern_get_host@Base 2.52.0
+ webkit_web_extension_match_pattern_get_matches_all_hosts@Base 2.52.0
+ webkit_web_extension_match_pattern_get_matches_all_urls@Base 2.52.0
+ webkit_web_extension_match_pattern_get_path@Base 2.52.0
+ webkit_web_extension_match_pattern_get_scheme@Base 2.52.0
+ webkit_web_extension_match_pattern_get_string@Base 2.52.0
+ webkit_web_extension_match_pattern_get_type@Base 2.52.0
+ webkit_web_extension_match_pattern_matches_pattern@Base 2.52.0
+ webkit_web_extension_match_pattern_matches_url@Base 2.52.0
+ webkit_web_extension_match_pattern_new_all_hosts_and_schemes@Base 2.52.0
+ webkit_web_extension_match_pattern_new_all_urls@Base 2.52.0
+ webkit_web_extension_match_pattern_new_with_scheme@Base 2.52.0
+ webkit_web_extension_match_pattern_new_with_string@Base 2.52.0
+ webkit_web_extension_match_pattern_options_get_type@Base 2.52.0
+ webkit_web_extension_match_pattern_ref@Base 2.52.0
+ webkit_web_extension_match_pattern_register_custom_url_scheme@Base 2.52.0
+ webkit_web_extension_match_pattern_unref@Base 2.52.0
  webkit_web_extension_mode_get_type@Base 2.38.0
+ webkit_web_extension_new@Base 2.52.0
+ webkit_web_extension_supports_manifest_version@Base 2.52.0
  webkit_web_form_manager_get_type@Base 2.39.91
  webkit_web_form_manager_input_element_auto_fill@Base 2.39.91
  webkit_web_form_manager_input_element_is_auto_filled@Base 2.39.91
@@ -844,6 +901,8 @@ libWPEWebKit-2.0.so.1 libwpewebkit-2.0-1 #MINVER#
  webkit_web_view_get_page_id@Base 2.24.1
  webkit_web_view_get_session_state@Base 2.24.1
  webkit_web_view_get_settings@Base 2.24.1
+ webkit_web_view_get_snapshot@Base 2.52.0
+ webkit_web_view_get_snapshot_finish@Base 2.52.0
  webkit_web_view_get_theme_color@Base 2.50.0
  webkit_web_view_get_title@Base 2.24.1
  webkit_web_view_get_tls_info@Base 2.24.1
@@ -859,8 +918,10 @@ libWPEWebKit-2.0.so.1 libwpewebkit-2.0-1 #MINVER#
  webkit_web_view_go_to_back_forward_list_item@Base 2.24.1
  webkit_web_view_is_controlled_by_automation@Base 2.24.1
  webkit_web_view_is_editable@Base 2.24.1
+ webkit_web_view_is_immersive_mode_enabled@Base 2.52.0
  webkit_web_view_is_loading@Base 2.24.1
  webkit_web_view_is_playing_audio@Base 2.24.1
+ webkit_web_view_leave_immersive_mode@Base 2.52.0
  webkit_web_view_load_alternate_html@Base 2.24.1
  webkit_web_view_load_bytes@Base 2.24.1
  webkit_web_view_load_html@Base 2.24.1
@@ -931,3 +992,14 @@ libWPEWebKit-2.0.so.1 libwpewebkit-2.0-1 #MINVER#
  webkit_window_properties_get_statusbar_visible@Base 2.24.1
  webkit_window_properties_get_toolbar_visible@Base 2.24.1
  webkit_window_properties_get_type@Base 2.24.1
+ webkit_xr_permission_request_get_consent_optional_features@Base 2.52.0
+ webkit_xr_permission_request_get_consent_required_features@Base 2.52.0
+ webkit_xr_permission_request_get_granted_features@Base 2.52.0
+ webkit_xr_permission_request_get_optional_features_requested@Base 2.52.0
+ webkit_xr_permission_request_get_required_features_requested@Base 2.52.0
+ webkit_xr_permission_request_get_security_origin@Base 2.52.0
+ webkit_xr_permission_request_get_session_mode@Base 2.52.0
+ webkit_xr_permission_request_get_type@Base 2.52.0
+ webkit_xr_permission_request_set_granted_optional_features@Base 2.52.0
+ webkit_xr_session_features_get_type@Base 2.52.0
+ webkit_xr_session_mode_get_type@Base 2.52.0
