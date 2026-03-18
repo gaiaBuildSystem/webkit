@@ -4,6 +4,8 @@ wpewebkit (2.52.0-1) UNRELEASED; urgency=medium
   * Update copyright information of all files.
   * debian/rules:
     - Use --param ggc-min-expand=10 on x32 to reduce memory usage.
+  * debian/control:
+    - Add build dependency on libhyphen-dev.
 
  -- Alberto Garcia <berto@igalia.com>  Wed, 18 Mar 2026 17:14:18 +0100
 
