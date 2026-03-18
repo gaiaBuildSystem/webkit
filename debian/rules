@@ -53,6 +53,9 @@ ifneq (,$(filter $(DEB_HOST_ARCH),x32))
 	CPPFLAGS += --param ggc-min-expand=10
 endif
 
+# This is only for testing, it should not be enabled in release builds
+# EXTRA_CMAKE_ARGUMENTS += -DENABLE_SWIFT_DEMO_URI_SCHEME=ON
+
 # The debug packages produced by webkit are huge and cause problems in
 # most buildds. Use -g1 in all architectures to make them smaller.
 CFLAGS := $(CFLAGS:-g=-g1)
