@@ -33,7 +33,17 @@
 namespace WebKit {
 using namespace WebCore;
 
-void NetworkResourceLoadParameters::createSandboxExtensionHandlesIfNecessary()
+static bool networkProcessHasAccessViaSandboxExtension(const String& path)
+{
+#if PLATFORM(IOS_FAMILY)
+    return path.startsWith(WebProcess::singleton().containerTemporaryDirectory());
+#else
+    UNUSED_PARAM(path);
+    return false;
+#endif
+}
+
+bool NetworkResourceLoadParameters::createSandboxExtensionHandlesIfNecessary()
 {
     if (request.httpBody()) {
         for (const FormDataElement& element : request.httpBody()->elements()) {
@@ -47,17 +57,20 @@ void NetworkResourceLoadParameters::createSandboxExtensionHandlesIfNecessary()
     }
 
     if (request.url().protocolIsFile()) {
+        String path = request.url().fileSystemPath();
 #if HAVE(AUDIT_TOKEN)
         if (auto networkProcessAuditToken = WebProcess::singleton().ensureNetworkProcessConnection().networkProcessAuditToken()) {
-            if (auto handle = SandboxExtension::createHandleForReadByAuditToken(request.url().fileSystemPath(), *networkProcessAuditToken))
+            if (auto handle = SandboxExtension::createHandleForReadByAuditToken(path, *networkProcessAuditToken))
                 resourceSandboxExtension = WTF::move(*handle);
         } else
 #endif
         {
-            if (auto handle = SandboxExtension::createHandle(request.url().fileSystemPath(), SandboxExtension::Type::ReadOnly))
+            if (auto handle = SandboxExtension::createHandle(path, SandboxExtension::Type::ReadOnly))
                 resourceSandboxExtension = WTF::move(*handle);
         }
+        return resourceSandboxExtension.has_value() || networkProcessHasAccessViaSandboxExtension(path);
     }
+    return true;
 }
 
 RefPtr<SecurityOrigin> NetworkResourceLoadParameters::parentOrigin() const
