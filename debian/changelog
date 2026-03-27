@@ -1,11 +1,11 @@
-wpewebkit (2.52.1-1) UNRELEASED; urgency=medium
+wpewebkit (2.52.1-1) unstable; urgency=medium
 
   * New upstream release.
   * Drop fix-string-cast.patch and fix-swift-build.patch.
   * debian/rules:
     - Use --param ggc-min-expand=10 on armhf and powerpc as well.
 
- -- Alberto Garcia <berto@igalia.com>  Fri, 27 Mar 2026 16:05:12 +0100
+ -- Alberto Garcia <berto@igalia.com>  Fri, 27 Mar 2026 18:04:46 +0100
 
 wpewebkit (2.52.0-1) unstable; urgency=high
 
