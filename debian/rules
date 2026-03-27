@@ -49,7 +49,7 @@ endif
 
 # Try to reduce memory usage even more. This significantly increases
 # the build time, so use only when strictly needed.
-ifneq (,$(filter $(DEB_HOST_ARCH),x32))
+ifneq (,$(filter $(DEB_HOST_ARCH),armhf powerpc x32))
 	CPPFLAGS += --param ggc-min-expand=10
 endif
 
