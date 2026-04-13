@@ -46,6 +46,7 @@
 #include "DocumentQuirks.h"
 #include "DocumentResourceLoader.h"
 #include "DocumentSVG.h"
+#include "DocumentSecurityOrigin.h"
 #include "DocumentView.h"
 #include "Editor.h"
 #include "EventHandler.h"
@@ -64,6 +65,7 @@
 #include "FrameSelection.h"
 #include "FrameTree.h"
 #include "GraphicsContext.h"
+#include "GraphicsLayer.h"
 #include "HTMLBodyElement.h"
 #include "HTMLEmbedElement.h"
 #include "HTMLFrameElement.h"
@@ -3017,16 +3019,16 @@ static bool checkTextFragmentSecurity(LocalFrame& frame)
     if (!localOpener)
         return false;
 
-    auto* openerDocument = localOpener->document();
-    auto* currentDocument = frame.document();
+    RefPtr openerDocument = localOpener->document();
+    RefPtr currentDocument = frame.document();
     if (!openerDocument || !currentDocument)
         return true;
 
-    auto& openerOrigin = openerDocument->securityOrigin();
-    auto& currentOrigin = currentDocument->securityOrigin();
+    Ref openerOrigin = openerDocument->securityOrigin();
+    Ref currentOrigin = currentDocument->securityOrigin();
 
     // Block if cross-origin popup
-    if (!openerOrigin.isSameOriginAs(currentOrigin))
+    if (!openerOrigin->isSameOriginAs(currentOrigin))
         return false;
 
     return true;

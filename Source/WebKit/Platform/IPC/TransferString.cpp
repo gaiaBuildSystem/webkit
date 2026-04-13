@@ -104,7 +104,7 @@ std::optional<String> TransferString::release(size_t maxCopySizeInBytes) && // N
         },
 #endif
         [maxCopySizeInBytes](SharedSpan8 handle) -> std::optional<String> {
-            RefPtr<SharedMemory> memory = WebCore::SharedMemory::map(WTF::move(handle.dataHandle), WebCore::SharedMemoryProtection::ReadOnly);
+            RefPtr memory = WebCore::SharedMemory::map(WTF::move(handle.dataHandle), WebCore::SharedMemoryProtection::ReadOnly);
             if (!memory)
                 return std::nullopt;
             if (memory->size() > maxCopySizeInBytes) {
@@ -114,7 +114,7 @@ std::optional<String> TransferString::release(size_t maxCopySizeInBytes) && // N
             return std::optional<String> { std::in_place, String { byteCast<Latin1Character>(memory->span()) } };
         },
         [maxCopySizeInBytes](SharedSpan16 handle) -> std::optional<String> {
-            RefPtr<SharedMemory> memory = WebCore::SharedMemory::map(WTF::move(handle.dataHandle), WebCore::SharedMemoryProtection::ReadOnly);
+            RefPtr memory = WebCore::SharedMemory::map(WTF::move(handle.dataHandle), WebCore::SharedMemoryProtection::ReadOnly);
             if (!memory || (memory->size() % sizeof(char16_t)))
                 return std::nullopt;
             if (memory->size() > maxCopySizeInBytes) {
@@ -138,6 +138,8 @@ TransferString::IPCData TransferString::toIPCData() const LIFETIME_BOUND
         },
 #if USE(CF)
         [](const RetainPtr<CFStringRef>& string) {
+            if (!string)
+                return IPCData { std::monostate { } };
             if (auto span8 = CFStringGetLatin1CStringSpan(string.get()); !span8.empty())
                 return IPCData { span8 };
             return IPCData { CFStringGetCharactersSpan(string.get()) };

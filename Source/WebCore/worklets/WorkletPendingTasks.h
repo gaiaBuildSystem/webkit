@@ -25,6 +25,7 @@
 
 #pragma once
 
+#include "Exception.h"
 #include "JSDOMPromiseDeferred.h"
 #include <wtf/RefCounted.h>
 #include <wtf/WeakPtr.h>

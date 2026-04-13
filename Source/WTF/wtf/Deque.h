@@ -211,7 +211,7 @@ public:
     Iterator& operator--() { Base::decrement(); return *this; }
     // postfix -- intentionally omitted
 
-    // Only forwarding + unsigned is supported.
+    // Only forwarding + size_t is supported.
     Iterator& operator+=(size_t count) { Base::increment(count); return *this; }
     Iterator operator+(size_t count) const { Iterator result(*this); result += count; return result; }
 };
@@ -249,7 +249,7 @@ public:
     Iterator& operator--() { Base::decrement(); return *this; }
     // postfix -- intentionally omitted
 
-    // Only forwarding + unsigned is supported.
+    // Only forwarding + size_t is supported.
     Iterator& operator+=(size_t count) { Base::increment(count); return *this; }
     Iterator operator+(size_t count) const { Iterator result(*this); result += count; return result; }
 };
@@ -391,6 +391,7 @@ inline void Deque<T, inlineCapacity>::swap(Deque<T, inlineCapacity>& other)
     checkValidity();
     other.checkValidity();
     invalidateIterators();
+    other.invalidateIterators();
     std::swap(m_start, other.m_start);
     std::swap(m_end, other.m_end);
     m_buffer.swap(other.m_buffer, 0, 0);
@@ -621,8 +622,8 @@ template<typename T, size_t inlineCapacity>
 template<typename Func>
 inline T Deque<T, inlineCapacity>::takeFirst(NOESCAPE const Func& func)
 {
-    unsigned count = 0;
-    unsigned size = this->size();
+    size_t count = 0;
+    size_t size = this->size();
     while (count < size) {
         T candidate = takeFirst();
         if (func(candidate)) {
@@ -630,7 +631,7 @@ inline T Deque<T, inlineCapacity>::takeFirst(NOESCAPE const Func& func)
                 prepend(takeLast());
             return candidate;
         }
-        count++;
+        ++count;
         append(WTF::move(candidate));
     }
     return T();
@@ -640,8 +641,8 @@ template<typename T, size_t inlineCapacity>
 template<typename Func>
 inline T Deque<T, inlineCapacity>::takeLast(NOESCAPE const Func& func)
 {
-    unsigned count = 0;
-    unsigned size = this->size();
+    size_t count = 0;
+    size_t size = this->size();
     while (count < size) {
         T candidate = takeLast();
         if (func(candidate)) {
@@ -649,7 +650,7 @@ inline T Deque<T, inlineCapacity>::takeLast(NOESCAPE const Func& func)
                 append(takeFirst());
             return candidate;
         }
-        count++;
+        ++count;
         prepend(WTF::move(candidate));
     }
     return T();
