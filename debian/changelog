@@ -1,6 +1,8 @@
 wpewebkit (2.52.2-1) UNRELEASED; urgency=medium
 
   * New upstream release.
+  * fix-ftbfs-no-skia.patch:
+    - Fix FTBFS on platforms that don't use Skia (like s390x).
 
  -- Alberto Garcia <berto@igalia.com>  Mon, 13 Apr 2026 23:20:58 +0200
 
