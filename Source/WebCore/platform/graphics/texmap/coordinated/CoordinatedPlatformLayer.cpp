@@ -579,20 +579,6 @@ void CoordinatedPlatformLayer::setDirtyRegion(Damage&& damage)
 #endif
 }
 
-#if USE(COORDINATED_GRAPHICS_ASYNC_SCROLLBAR)
-void CoordinatedPlatformLayer::setContentsScrollbarImageForScrolling(NativeImage* image)
-{
-    Locker locker { m_lock };
-    if (image) {
-        setContentsImage(image);
-        IntRect rect { { }, image->size() };
-        setContentsRect(rect);
-        setContentsClippingRect(FloatRoundedRect(rect));
-    } else
-        setContentsImage(nullptr);
-}
-#endif
-
 #if ENABLE(DAMAGE_TRACKING)
 void CoordinatedPlatformLayer::addDamage(Damage&& damage)
 {
@@ -907,7 +893,7 @@ void CoordinatedPlatformLayer::waitUntilPaintingComplete()
         m_backingStoreProxy->waitUntilPaintingComplete();
 }
 
-void CoordinatedPlatformLayer::flushCompositingState(const OptionSet<CompositionReason>& reasons, TextureMapper& textureMapper)
+void CoordinatedPlatformLayer::flushCompositingState(const OptionSet<CompositionReason>& reasons)
 {
     ASSERT(!isMainThread());
     Locker locker { m_lock };
@@ -934,11 +920,6 @@ void CoordinatedPlatformLayer::flushCompositingState(const OptionSet<Composition
         if (m_pendingChanges.contains(Change::ContentsClippingRect)) {
             layer.setContentsClippingRect(m_contentsClippingRect);
             m_pendingChanges.remove(Change::ContentsClippingRect);
-        }
-
-        if (m_pendingChanges.contains(Change::ContentsImage)) {
-            m_imageBackingStore.committed = m_imageBackingStore.current;
-            m_pendingChanges.remove(Change::ContentsImage);
         }
     }
 
@@ -997,6 +978,11 @@ void CoordinatedPlatformLayer::flushCompositingState(const OptionSet<Composition
                 m_backingStore = nullptr;
             }
             m_pendingChanges.remove(Change::BackingStore);
+        }
+
+        if (m_pendingChanges.contains(Change::ContentsImage)) {
+            m_imageBackingStore.committed = m_imageBackingStore.current;
+            m_pendingChanges.remove(Change::ContentsImage);
         }
 
         if (m_pendingChanges.contains(Change::ContentsVisible)) {
@@ -1091,7 +1077,7 @@ void CoordinatedPlatformLayer::flushCompositingState(const OptionSet<Composition
             for (const auto& tileUpdate : update.tilesToUpdate())
                 m_backingStore->updateTile(tileUpdate.tileID, tileUpdate.dirtyRect, tileUpdate.tileRect, tileUpdate.buffer.copyRef(), { });
 
-            m_backingStore->processPendingUpdates(textureMapper);
+            m_backingStore->processPendingUpdates();
         }
     }
 

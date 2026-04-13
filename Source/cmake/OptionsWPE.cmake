@@ -1,7 +1,7 @@
 include(GNUInstallDirs)
 include(VersioningUtils)
 
-SET_PROJECT_VERSION(2 52 1)
+SET_PROJECT_VERSION(2 52 2)
 
 set(USER_AGENT_BRANDING "" CACHE STRING "Branding to add to user agent string")
 
@@ -22,6 +22,10 @@ find_package(Threads REQUIRED)
 find_package(Unifdef REQUIRED)
 find_package(WebP REQUIRED COMPONENTS demux)
 find_package(ZLIB REQUIRED)
+
+if (NOT TARGET SQLite3::SQLite3) # CMake < 4.3
+    add_library(SQLite3::SQLite3 ALIAS SQLite::SQLite3)
+endif ()
 
 if (ANDROID)
     find_package(Android REQUIRED COMPONENTS Android Log)
@@ -187,9 +191,9 @@ endif ()
 EXPOSE_STRING_VARIABLE_TO_BUILD(WPE_API_VERSION)
 
 if (WPE_API_VERSION VERSION_EQUAL "1.1")
-    CALCULATE_LIBRARY_VERSIONS_FROM_LIBTOOL_TRIPLE(WEBKIT 12 5 12)
+    CALCULATE_LIBRARY_VERSIONS_FROM_LIBTOOL_TRIPLE(WEBKIT 12 6 12)
 else ()
-    CALCULATE_LIBRARY_VERSIONS_FROM_LIBTOOL_TRIPLE(WEBKIT 10 5 9)
+    CALCULATE_LIBRARY_VERSIONS_FROM_LIBTOOL_TRIPLE(WEBKIT 10 6 9)
 endif ()
 
 set(CMAKE_C_VISIBILITY_PRESET hidden)
@@ -339,6 +343,13 @@ if (ENABLE_WPE_QT_API)
         target_link_libraries(WrapOpenGL::WrapOpenGL INTERFACE Epoxy::Epoxy)
     endif ()
     find_package(Qt6 REQUIRED COMPONENTS Core Quick Gui)
+    # In older versions of Qt6, Qt::QuickPrivate is provided by Qt6Quick,
+    # but in newer versions, we need to find its own package.
+    # This change was introduced in Qt 6.9:
+    # https://code.qt.io/cgit/qt/qtbase.git/commit/cmake/QtTargetHelpers.cmake?id=ad7b94e163ac5c3959a7e38d7f48536be288a187
+    if (NOT TARGET Qt::QuickPrivate)
+      find_package(Qt6QuickPrivate REQUIRED)
+    endif ()
     find_package(Qt6Test REQUIRED)
 endif ()
 
