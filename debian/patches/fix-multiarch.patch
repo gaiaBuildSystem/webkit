@@ -1,0 +1,18 @@
+From: Alberto Garcia <berto@igalia.com>
+Subject: Make InspectorBackendCommands.js compiler independent
+Bug: https://bugs.webkit.org/show_bug.cgi?id=312258
+Bug-Debian: https://bugs.debian.org/1133724
+Origin: https://github.com/WebKit/WebKit/pull/62723
+Index: webkitgtk/Source/JavaScriptCore/inspector/scripts/codegen/preprocess.pl
+===================================================================
+--- webkitgtk.orig/Source/JavaScriptCore/inspector/scripts/codegen/preprocess.pl
++++ webkitgtk/Source/JavaScriptCore/inspector/scripts/codegen/preprocess.pl
+@@ -44,7 +44,7 @@ if (!$preprocessor) {
+         push(@args, qw(/nologo /EP /TP /C));
+     } else {
+         $preprocessor = $ENV{CC} || (-x "/usr/bin/clang" ? "/usr/bin/clang" : "/usr/bin/gcc");
+-        push(@args, qw(-E -P -x c++ -C));
++        push(@args, qw(-E -P -x c++ -C -ffreestanding));
+     }
+ }
+ 

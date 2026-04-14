@@ -1,3 +1,11 @@
+wpewebkit (2.52.2-2) UNRELEASED; urgency=medium
+
+  * fix-multiarch.patch:
+    - Fix multiarch by making inspector.gresource independent from the
+      compiler used (Closes: #1133724).
+
+ -- Alberto Garcia <berto@igalia.com>  Tue, 14 Apr 2026 13:10:10 +0200
+
 wpewebkit (2.52.2-1) unstable; urgency=medium
 
   * New upstream release.
