@@ -2,6 +2,10 @@ wpewebkit (2.52.4-1) UNRELEASED; urgency=medium
 
   * New upstream release.
   * Refresh upstream signing keys with the expiration dates.
+  * Use clang-22 on armhf instead of gcc:
+    - debian/control: add build dependency.
+    - debian/rules: don't use -no-integrated-cpp as it causes build
+      failures with clang due to missing includes.
 
  -- Alberto Garcia <berto@igalia.com>  Tue, 02 Jun 2026 11:44:02 +0200
 
