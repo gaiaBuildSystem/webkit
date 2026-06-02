@@ -964,6 +964,7 @@ TEST_F(FileSystemTest, isAncestor)
         { { "/a/b/c", "/a/b/c" }, false },
         { { "/a/b/c/x/..", "/a/b/c" }, false },
         { { "/a/b/c/dir1", "/a/b/c/dir2" }, false },
+        { { "/a/b/c", "/a/b/cd" }, false },
         { { "/a/b/c", "/a/b/c/" }, false },
         { { "/a/b/c", "/a/b/c/." }, false },
         { { "a/b/c", "/a/b/c/" }, false },
@@ -988,6 +989,7 @@ TEST_F(FileSystemTest, isAncestor)
         { { u"/a/b/c", u"/a/b/c" }, false },
         { { u"/a/b/c/x/..", u"/a/b/c" }, false },
         { { u"/a/b/c/dir1", u"/a/b/c/dir2" }, false },
+        { { u"/a/b/c", u"/a/b/cd" }, false },
         { { u"/a/b/c", u"/a/b/c/" }, false },
         { { u"/a/b/c", u"/a/b/c/." }, false },
         { { u"a/b/c", u"/a/b/c/" }, false },
@@ -1005,5 +1007,17 @@ TEST_F(FileSystemTest, isAncestor)
         }
     );
 }
+
+#if !OS(WINDOWS)
+// The third parameter to WTF::openTemporaryFile() is ignored on Windows.
+TEST_F(FileSystemTest, createTemporaryFileInDirectory)
+{
+    auto [filePath, fileHandle] = FileSystem::openTemporaryFile("tempTestFile"_s, { }, tempEmptyFolderPath());
+    EXPECT_TRUE(!!fileHandle);
+    EXPECT_TRUE(FileSystem::fileType(filePath) == FileSystem::FileType::Regular);
+    EXPECT_TRUE(FileSystem::isAncestor(tempEmptyFolderPath(), filePath));
+    EXPECT_TRUE(FileSystem::parentPath(filePath) == tempEmptyFolderPath());
+}
+#endif
 
 } // namespace TestWebKitAPI
