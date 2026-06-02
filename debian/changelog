@@ -8,6 +8,8 @@ wpewebkit (2.52.4-1) UNRELEASED; urgency=medium
       failures with clang due to missing includes.
   * debian/control:
     - Update Standards-Version to 4.7.4 (no changes required).
+  * fix-ftbfs-system-malloc.patch:
+    - Fix FTBFS when USE_SYSTEM_MALLOC is enabled (for example i386).
 
  -- Alberto Garcia <berto@igalia.com>  Tue, 02 Jun 2026 11:44:02 +0200
 
