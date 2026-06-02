@@ -28,7 +28,6 @@
 #include "GStreamerWebRTCUtils.h"
 #include "GUniquePtrRice.h"
 #include "RiceGioBackend.h"
-#include "RiceUtilities.h"
 #include "ScriptExecutionContext.h"
 #include "SharedMemory.h"
 #include "SocketProvider.h"
@@ -66,6 +65,12 @@ using WebKitGstRiceStream = struct _WebKitGstRiceStream {
 
 using StreamHashMap = HashMap<unsigned, std::unique_ptr<WebKitGstRiceStream>, WTF::IntHash<unsigned>, WTF::UnsignedWithZeroKeyHashTraits<unsigned>>;
 
+enum class AgentState : uint8_t {
+    Open,
+    Closing,
+    Closed
+};
+
 typedef struct _WebKitGstIceAgentPrivate {
     ~_WebKitGstIceAgentPrivate()
     {
@@ -84,12 +89,14 @@ typedef struct _WebKitGstIceAgentPrivate {
     RefPtr<SocketProvider> socketProvider;
     GRefPtr<RiceAgent> agent;
 
-    StreamHashMap streams;
+    Lock streamsLock;
+    StreamHashMap streams WTF_GUARDED_BY_LOCK(streamsLock);
 
     RefPtr<RunLoop> runLoop;
 
-    Atomic<bool> agentIsClosed;
-    GRefPtr<GstPromise> closePromise;
+    Lock stateLock;
+    AgentState state WTF_GUARDED_BY_LOCK(stateLock) { AgentState::Open };
+    GRefPtr<GstPromise> closePromise WTF_GUARDED_BY_LOCK(stateLock);
 
     GstWebRTCICEOnCandidateFunc onCandidate;
     gpointer onCandidateData;
@@ -101,7 +108,11 @@ typedef struct _WebKitGstIceAgentPrivate {
     String turnServer;
 
     HashSet<URL> turnServers;
+#if RICE_CHECK_VERSION(0, 4, 0)
+    Vector<GUniquePtr<RiceTurnConfig>> turnConfigs;
+#else
     Vector<GRefPtr<RiceTurnConfig>> turnConfigs;
+#endif
 
     GRefPtr<GSource> recvSource;
     bool forceRelay { false };
@@ -262,11 +273,22 @@ static void webkitGstWebRTCIceAgentAddRiceTurnServer(WebKitGstIceAgent* agent, c
     for (unsigned i = 0; i < nRelay; i++) {
         // FIXME: Hardcoding UDP as allocation transport type for now. Our TURN support needs further work anyway.
         // https://bugs.webkit.org/show_bug.cgi?id=310005
+#if RICE_CHECK_VERSION(0, 4, 0)
+        GUniquePtr<RiceTurnConfig> config(rice_turn_config_new(relays[i], riceAddress.get(), credentials.get()));
+        rice_turn_config_add_address_family(config.get(), family);
+        rice_turn_config_set_allocation_transport(config.get(), RICE_TRANSPORT_TYPE_UDP);
+        rice_turn_config_set_anonymous_username(config.get(), RICE_FEATURE_REQUIRED);
+        rice_turn_config_add_supported_integrity(config.get(), RICE_INTEGRITY_ALGORITHM_SHA1);
+        rice_turn_config_add_supported_integrity(config.get(), RICE_INTEGRITY_ALGORITHM_SHA256);
+        if (tlsConfig)
+            rice_turn_config_set_tls_config(config.get(), tlsConfig.get());
+#else
         auto config = adoptGRef(rice_turn_config_new(relays[i], riceAddress.get(), credentials.get(),
 #if RICE_CHECK_VERSION(0, 3, 0)
             RICE_TRANSPORT_TYPE_UDP,
 #endif
             1, &family, tlsConfig.get()));
+#endif // RICE_CHECK_VERSION(0, 4, 0)
         agent->priv->turnConfigs.append(WTF::move(config));
     }
 }
@@ -374,6 +396,7 @@ static GstWebRTCICEStream* webkitGstWebRTCIceAgentAddStream(GstWebRTCICE* ice, g
     if (!backend->priv->iceBackend)
         return nullptr;
 
+    Locker locker { backend->priv->streamsLock };
     if (backend->priv->streams.contains(sessionId)) {
         GST_ERROR_OBJECT(ice, "Stream already added for session %u", sessionId);
         return nullptr;
@@ -382,6 +405,7 @@ static GstWebRTCICEStream* webkitGstWebRTCIceAgentAddStream(GstWebRTCICE* ice, g
     auto riceStream = adoptGRef(rice_agent_add_stream(backend->priv->agent.get()));
     auto streamId = static_cast<unsigned>(rice_stream_get_id(riceStream.get()));
     [[maybe_unused]] auto component = adoptGRef(rice_stream_add_component(riceStream.get()));
+    GST_DEBUG_OBJECT(ice, "Component %zu added for stream %u", rice_component_get_id(component.get()), streamId);
 
     auto stream = adoptGRef(GST_WEBRTC_ICE_STREAM(webkitGstWebRTCCreateIceStream(backend, WTF::move(riceStream))));
     backend->priv->streams.add(sessionId, WTF::makeUnique<WebKitGstRiceStream>(streamId, WTF::move(stream)));
@@ -614,14 +638,22 @@ static gboolean webkitGstWebRTCIceAgentGetSelectedPair(GstWebRTCICE* ice, GstWeb
 
 void webkitGstWebRTCIceAgentClosed(WebKitGstIceAgent* agent)
 {
-    agent->priv->agentIsClosed.exchange(true);
-    agent->priv->streams.clear();
+    GST_DEBUG_OBJECT(agent, "Agent successfully closed");
+    auto priv = agent->priv;
 
-    if (!agent->priv->closePromise)
+    Locker locker { priv->stateLock };
+    priv->state = AgentState::Closed;
+
+    {
+        Locker locker { priv->streamsLock };
+        priv->streams.clear();
+    }
+
+    if (!priv->closePromise)
         return;
 
-    gst_promise_reply(agent->priv->closePromise.get(), nullptr);
-    agent->priv->closePromise.clear();
+    gst_promise_reply(priv->closePromise.get(), nullptr);
+    priv->closePromise.clear();
 }
 
 #if GST_CHECK_VERSION(1, 27, 0)
@@ -629,24 +661,48 @@ static void webkitGstWebRTCIceAgentClose(GstWebRTCICE* ice, GstPromise* promise)
 {
     auto backend = WEBKIT_GST_WEBRTC_ICE_BACKEND(ice);
 
-    auto isClosed = backend->priv->agentIsClosed.load();
-    if (isClosed)
-        return;
+    {
+        Locker locker { backend->priv->stateLock };
 
-    bool shouldWait = promise == nullptr;
-    backend->priv->closePromise = promise;
-    auto now = WTF::MonotonicTime::now().secondsSinceEpoch();
-    rice_agent_close(backend->priv->agent.get(), now.nanoseconds());
+        GST_DEBUG_OBJECT(ice, "Attempting to close connection");
+        if (backend->priv->state >= AgentState::Closing) {
+            GST_DEBUG_OBJECT(ice, "Agent %s, no need to close again", backend->priv->state == AgentState::Closed ? "was closed" : "is closing");
+            return;
+        }
+
+        backend->priv->closePromise = promise;
+        backend->priv->state = AgentState::Closing;
+        auto now = WTF::MonotonicTime::now().secondsSinceEpoch();
+        rice_agent_close(backend->priv->agent.get(), now.nanoseconds());
+    }
+
+    {
+        Locker locker { backend->priv->stateLock };
+
+        bool shouldWait = promise == nullptr;
+        auto isClosed = backend->priv->state == AgentState::Closed;
+        if (!shouldWait || isClosed) {
+            GST_DEBUG_OBJECT(ice, "No need to wait close procedure completion");
+            backend->priv->state = AgentState::Closed;
+            return;
+        }
+    }
+
+    GST_DEBUG_OBJECT(ice, "Waiting close procedure completion");
     webkitGstWebRTCIceAgentWakeup(backend);
 
-    isClosed = backend->priv->agentIsClosed.load();
-    if (!shouldWait || isClosed)
-        return;
-
-    while (!isClosed) {
+    auto timeout = WTF::MonotonicTime::now().secondsSinceEpoch() + 2_s;
+    while (WTF::MonotonicTime::now().secondsSinceEpoch() < timeout) {
+        bool isClosed = false;
+        {
+            Locker locker { backend->priv->stateLock };
+            isClosed = backend->priv->state == AgentState::Closed;
+        }
+        if (isClosed)
+            return;
         g_main_context_iteration(backend->priv->runLoop->mainContext(), FALSE);
-        isClosed = backend->priv->agentIsClosed.load();
     }
+    GST_DEBUG_OBJECT(ice, "Agent failed to properly close connections");
 }
 #endif
 
@@ -656,8 +712,6 @@ static void webkitGstWebRTCIceAgentConstructed(GObject* object)
 
     auto backend = WEBKIT_GST_WEBRTC_ICE_BACKEND(object);
     auto priv = backend->priv;
-
-    priv->agentIsClosed.exchange(false);
 
     static Atomic<uint32_t> counter = 0;
     auto id = counter.load();
@@ -674,13 +728,16 @@ static void webkitGstWebRTCIceAgentConstructed(GObject* object)
     priv->agent = adoptGRef(rice_agent_new(true, true));
 }
 
-static void findStreamAndApply(const StreamHashMap& streams, unsigned streamId, Function<void(const WebKitGstIceStream*)> callback)
+static void findStreamAndApply(WebKitGstIceAgent* agent, unsigned streamId, Function<void(const WebKitGstIceStream*)> callback)
 {
-    for (auto& riceStream : streams.values()) {
+    Locker locker { agent->priv->streamsLock };
+    for (auto& riceStream : agent->priv->streams.values()) {
         if (riceStream->riceStreamId != streamId)
             continue;
 
-        callback(WEBKIT_GST_WEBRTC_ICE_STREAM(riceStream->stream.get()));
+        GRefPtr stream = riceStream->stream;
+        locker.unlockEarly();
+        callback(WEBKIT_GST_WEBRTC_ICE_STREAM(stream.get()));
         return;
     }
 }
@@ -699,7 +756,7 @@ static bool webkitGstWebRTCIceAgentConfigure(WebKitGstIceAgent* backend, RefPtr<
         auto self = weakThis.get();
         if (!self)
             return;
-        findStreamAndApply(self->priv->streams, streamId, [protocol, from = WTF::move(from), to = WTF::move(to), data = WTF::move(data)](const auto* stream) mutable {
+        findStreamAndApply(self.get(), streamId, [protocol, from = WTF::move(from), to = WTF::move(to), data = WTF::move(data)](const auto* stream) mutable {
             webkitGstWebRTCIceStreamHandleIncomingData(stream, protocol, WTF::move(from), WTF::move(to), WTF::move(data));
         });
     });
@@ -762,6 +819,14 @@ const GRefPtr<RiceAgent>& webkitGstWebRTCIceAgentGetRiceAgent(WebKitGstIceAgent*
     return agent->priv->agent;
 }
 
+#if RICE_CHECK_VERSION(0, 4, 0)
+Vector<GUniquePtr<RiceTurnConfig>> webkitGstWebRTCIceAgentGetTurnConfigs(WebKitGstIceAgent* agent)
+{
+    return agent->priv->turnConfigs.map([](const auto& config) {
+        return GUniquePtr<RiceTurnConfig>(rice_turn_config_copy(config.get()));
+    });
+}
+#else
 Vector<GRefPtr<RiceTurnConfig>> webkitGstWebRTCIceAgentGetTurnConfigs(WebKitGstIceAgent* agent)
 {
     Vector<GRefPtr<RiceTurnConfig>> result;
@@ -771,6 +836,7 @@ Vector<GRefPtr<RiceTurnConfig>> webkitGstWebRTCIceAgentGetTurnConfigs(WebKitGstI
 
     return result;
 }
+#endif // RICE_CHECK_VERSION(0, 4, 0)
 
 HashMap<std::pair<String, WebCore::RTCIceProtocol>, String> webkitGstWebRTCIceAgentGatherSocketAddresses(WebKitGstIceAgent* agent, unsigned streamId)
 {
@@ -816,38 +882,53 @@ void webkitGstWebRTCIceAgentWakeup(WebKitGstIceAgent* agent)
 
 void webkitGstWebRTCIceAgentGatheringDoneForStream(WebKitGstIceAgent* agent, unsigned streamId)
 {
-    findStreamAndApply(agent->priv->streams, streamId, [](const auto* stream) {
+    findStreamAndApply(agent, streamId, [](const auto* stream) {
         webkitGstWebRTCIceStreamGatheringDone(stream);
     });
 }
 
 void webkitGstWebRTCIceAgentLocalCandidateGatheredForStream(WebKitGstIceAgent* agent, unsigned streamId, RiceAgentGatheredCandidate& candidate)
 {
-    findStreamAndApply(agent->priv->streams, streamId, [&](const auto* stream) {
+    auto priv = agent->priv;
+    {
+        Locker locker { priv->stateLock };
+
+        if (priv->state >= AgentState::Closing) {
+            GST_DEBUG_OBJECT(agent, "Agent %s, no need to notify gathered candidate anymore", priv->state == AgentState::Closed ? "was closed" : "is closing");
+            return;
+        }
+    }
+
+    findStreamAndApply(agent, streamId, [&](const auto* stream) {
+        Locker locker { priv->stateLock };
+        if (priv->state >= AgentState::Closing) {
+            GST_DEBUG_OBJECT(agent, "Agent %s, no need to notify gathered candidate anymore", priv->state == AgentState::Closed ? "was closed" : "is closing");
+            return;
+        }
         auto sdp = GMallocString::unsafeAdoptFromUTF8(rice_candidate_to_sdp_string(&candidate.gathered.candidate));
 
-        if (agent->priv->forceRelay && candidate.gathered.candidate.candidate_type != RICE_CANDIDATE_TYPE_RELAYED) {
+        if (priv->forceRelay && candidate.gathered.candidate.candidate_type != RICE_CANDIDATE_TYPE_RELAYED) {
             GST_DEBUG_OBJECT(agent, "Ignoring non-relay ICE candidate %s", sdp.utf8());
             return;
         }
 
         ASSERT(startsWith(sdp.span(), "a="_s));
         String strippedSdp(sdp.span().subspan(2));
-        agent->priv->onCandidate(GST_WEBRTC_ICE(agent), streamId, strippedSdp.utf8().data(), agent->priv->onCandidateData);
+        priv->onCandidate(GST_WEBRTC_ICE(agent), streamId, strippedSdp.utf8().data(), priv->onCandidateData);
         webkitGstWebRTCIceStreamAddLocalGatheredCandidate(stream, candidate.gathered);
     });
 }
 
 void webkitGstWebRTCIceAgentNewSelectedPairForStream(WebKitGstIceAgent* agent, unsigned streamId, RiceAgentSelectedPair& selectedPair)
 {
-    findStreamAndApply(agent->priv->streams, streamId, [&](const auto* stream) {
+    findStreamAndApply(agent, streamId, [&](const auto* stream) {
         webkitGstWebRTCIceStreamNewSelectedPair(stream, selectedPair);
     });
 }
 
 void webkitGstWebRTCIceAgentComponentStateChangedForStream(WebKitGstIceAgent* agent, unsigned streamId, RiceAgentComponentStateChange& change)
 {
-    findStreamAndApply(agent->priv->streams, streamId, [&](const auto* stream) {
+    findStreamAndApply(agent, streamId, [&](const auto* stream) {
         webkitGstWebRTCIceStreamComponentStateChanged(stream, change);
     });
 }

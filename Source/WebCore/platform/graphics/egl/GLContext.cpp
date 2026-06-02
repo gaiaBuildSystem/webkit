@@ -360,7 +360,6 @@ EGLContext GLContext::createContextForEGLVersion(EGLDisplay eglDisplay, EGLConfi
 {
     WTF_ALLOW_UNSAFE_BUFFER_USAGE_BEGIN // GLib / Windows ports.
     static EGLint contextAttributes[3];
-    WTF_ALLOW_UNSAFE_BUFFER_USAGE_END
     static bool contextAttributesInitialized = false;
 
     if (!contextAttributesInitialized) {
@@ -372,6 +371,7 @@ EGLContext GLContext::createContextForEGLVersion(EGLDisplay eglDisplay, EGLConfi
     }
 
     return eglCreateContext(eglDisplay, config, sharingContext, contextAttributes);
+    WTF_ALLOW_UNSAFE_BUFFER_USAGE_END
 }
 
 bool GLContext::makeCurrentImpl()
@@ -465,12 +465,12 @@ bool GLContext::isExtensionSupported(const char* extensionList, const char* exte
     int extensionLen = strlen(extension);
     WTF_ALLOW_UNSAFE_BUFFER_USAGE_BEGIN // GLib / Windows ports.
     const char* extensionListPtr = extensionList;
-    WTF_ALLOW_UNSAFE_BUFFER_USAGE_END
     while ((extensionListPtr = strstr(extensionListPtr, extension))) {
         if (extensionListPtr[extensionLen] == ' ' || extensionListPtr[extensionLen] == '\0')
             return true;
         extensionListPtr += extensionLen;
     }
+    WTF_ALLOW_UNSAFE_BUFFER_USAGE_END
     return false;
 }
 IGNORE_CLANG_WARNINGS_END
