@@ -6,6 +6,8 @@ wpewebkit (2.52.4-1) UNRELEASED; urgency=medium
     - debian/control: add build dependency.
     - debian/rules: don't use -no-integrated-cpp as it causes build
       failures with clang due to missing includes.
+  * debian/control:
+    - Update Standards-Version to 4.7.4 (no changes required).
 
  -- Alberto Garcia <berto@igalia.com>  Tue, 02 Jun 2026 11:44:02 +0200
 
