@@ -1,4 +1,4 @@
-wpewebkit (2.52.4-1) UNRELEASED; urgency=medium
+wpewebkit (2.52.4-1) unstable; urgency=medium
 
   * New upstream release.
   * Refresh upstream signing keys with the expiration dates.
@@ -11,7 +11,7 @@ wpewebkit (2.52.4-1) UNRELEASED; urgency=medium
   * fix-ftbfs-system-malloc.patch:
     - Fix FTBFS when USE_SYSTEM_MALLOC is enabled (for example i386).
 
- -- Alberto Garcia <berto@igalia.com>  Tue, 02 Jun 2026 11:44:02 +0200
+ -- Alberto Garcia <berto@igalia.com>  Tue, 02 Jun 2026 15:16:04 +0200
 
 wpewebkit (2.52.3-1) unstable; urgency=medium
 
