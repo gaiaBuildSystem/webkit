@@ -1,10 +1,10 @@
-wpewebkit (2.52.6-1) UNRELEASED; urgency=medium
+wpewebkit (2.52.6-1) unstable; urgency=high
 
   * New upstream release.
   * debian/patches/no-must-tail.patch:
     - Disable musttail on alpha, hppa, m68k and sh4 (Closes: #1144512).
 
- -- Alberto Garcia <berto@igalia.com>  Sun, 16 Aug 2026 16:32:28 +0200
+ -- Alberto Garcia <berto@igalia.com>  Wed, 19 Aug 2026 13:41:04 +0200
 
 wpewebkit (2.52.5-1) unstable; urgency=high
 
