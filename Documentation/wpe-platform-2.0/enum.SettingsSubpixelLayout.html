@@ -64,7 +64,7 @@ SPDX-License-Identifier: BSD
         <h3><a href="index.html">WPEPlatform</a></h3>
         <p>API Version: 2.0</p>
         
-        <p>Library Version: 2.52.5</p>
+        <p>Library Version: 2.52.6</p>
         
       </div>
       
@@ -119,10 +119,7 @@ SPDX-License-Identifier: BSD
       </h4>
 
       <div class="docblock">
-      <p><code>WPE_SETTINGS_SUBPIXEL_LAYOUT_RGB</code>
-<code>WPE_SETTINGS_SUBPIXEL_LAYOUT_BGR</code>
-<code>WPE_SETTINGS_SUBPIXEL_LAYOUT_VRGB</code>
-<code>WPE_SETTINGS_SUBPIXEL_LAYOUT_VBGR</code>.</p>
+      <p>The order of the subpixels that compose a pixel, used for subpixel font&nbsp;rendering.</p>
       </div>
 
       <div class="docblock">
@@ -144,13 +141,26 @@ SPDX-License-Identifier: BSD
         <dl class="enum-members">
         
           <dt>
+            <code id="none">WPE_SETTINGS_SUBPIXEL_LAYOUT_NONE</code>
+            <a class="anchor" href="#none"></a>
+          </dt>
+          <dd>
+            <div><p>No known subpixel&nbsp;geometry.</p></div>
+            <ul>
+              <li>Value: <code>0</code></li>
+              
+              <li>Available since: 2.0</li>
+            </ul>
+          </dd>
+        
+          <dt>
             <code id="rgb">WPE_SETTINGS_SUBPIXEL_LAYOUT_RGB</code>
             <a class="anchor" href="#rgb"></a>
           </dt>
           <dd>
-            <div><p>No description available.</p></div>
+            <div><p>Horizontal subpixels ordered red, green,&nbsp;blue.</p></div>
             <ul>
-              <li>Value: <code>0</code></li>
+              <li>Value: <code>1</code></li>
               
               <li>Available since: 2.0</li>
             </ul>
@@ -161,9 +171,9 @@ SPDX-License-Identifier: BSD
             <a class="anchor" href="#bgr"></a>
           </dt>
           <dd>
-            <div><p>No description available.</p></div>
+            <div><p>Horizontal subpixels ordered blue, green,&nbsp;red.</p></div>
             <ul>
-              <li>Value: <code>1</code></li>
+              <li>Value: <code>2</code></li>
               
               <li>Available since: 2.0</li>
             </ul>
@@ -174,9 +184,9 @@ SPDX-License-Identifier: BSD
             <a class="anchor" href="#vrgb"></a>
           </dt>
           <dd>
-            <div><p>No description available.</p></div>
+            <div><p>Vertical subpixels ordered red, green,&nbsp;blue.</p></div>
             <ul>
-              <li>Value: <code>2</code></li>
+              <li>Value: <code>3</code></li>
               
               <li>Available since: 2.0</li>
             </ul>
@@ -187,9 +197,9 @@ SPDX-License-Identifier: BSD
             <a class="anchor" href="#vbgr"></a>
           </dt>
           <dd>
-            <div><p>No description available.</p></div>
+            <div><p>Vertical subpixels ordered blue, green,&nbsp;red.</p></div>
             <ul>
-              <li>Value: <code>3</code></li>
+              <li>Value: <code>4</code></li>
               
               <li>Available since: 2.0</li>
             </ul>
