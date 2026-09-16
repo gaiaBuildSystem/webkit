@@ -12,6 +12,8 @@ wpewebkit (2.54.0-1) UNRELEASED; urgency=medium
   * Update copyright information of all files.
   * debian/source/lintian-overrides:
     - Update source-is-missing overrides.
+  * debian/libwpewebkit-2.0-1.symbols:
+    - Update symbols.
 
  -- Alberto Garcia <berto@igalia.com>  Wed, 16 Sep 2026 18:36:15 +0200
 
