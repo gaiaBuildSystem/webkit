@@ -64,7 +64,7 @@ SPDX-License-Identifier: BSD
         <h3><a href="index.html">WPEPlatformWayland</a></h3>
         <p>API Version: 2.0</p>
         
-        <p>Library Version: 2.52.6</p>
+        <p>Library Version: 2.54.0</p>
         
       </div>
       
@@ -132,6 +132,8 @@ SPDX-License-Identifier: BSD
           Description
           <a href="#description" class="anchor"></a>
           
+          <a class="srclink" title="go to source location" href="https://github.com/WebKit/WebKit/tree/Source/WebKit/WPEPlatform/wpe/wayland/WPEToplevelWayland.cpp#L221">[src]</a>
+          
         </h4>
 
         <pre><code>final class WPEPlatformWayland.ToplevelWayland : WPEPlatform.Toplevel
@@ -140,7 +142,10 @@ SPDX-License-Identifier: BSD
 }</pre></code>
 
         <div class="docblock">
-          <p>No description available.</p>
+          <p>A <a href="javascript:void(0)" data-namespace="WPEPlatform" data-link="class.Toplevel.html" class="external"><code>WPEToplevel</code></a> implementation for&nbsp;Wayland.</p>
+<p><a href="class.ToplevelWayland.html"><code>WPEToplevelWayland</code></a> is the <a href="javascript:void(0)" data-namespace="WPEPlatform" data-link="class.Toplevel.html" class="external"><code>WPEToplevel</code></a> implementation
+used by <a href="class.DisplayWayland.html"><code>WPEDisplayWayland</code></a>. It is backed by an <code>xdg_toplevel</code> and its
+Wayland surface can be accessed with <a href="method.ToplevelWayland.get_wl_surface.html"><code>wpe_toplevel_wayland_get_wl_surface()</code></a>.</p>
         </div>
 
         <div class="docblock">
@@ -296,7 +301,7 @@ SPDX-License-Identifier: BSD
               <p>Get current <code>WPEScreen</code> of <code>toplevel</code>.</p>
             </div><h6><a class="external" href="javascript:void(0)" data-namespace="WPEPlatform" data-link="method.Toplevel.get_size.html">wpe_toplevel_get_size</a></h6>
             <div class="docblock">
-              <p>Get the <code>vtoplevel</code> size in logical&nbsp;coordinates.</p>
+              <p>Get the <code>toplevel</code> size in logical&nbsp;coordinates.</p>
             </div><h6><a class="external" href="javascript:void(0)" data-namespace="WPEPlatform" data-link="method.Toplevel.get_state.html">wpe_toplevel_get_state</a></h6>
             <div class="docblock">
               <p>Get the current state of <code>toplevel</code>.</p>

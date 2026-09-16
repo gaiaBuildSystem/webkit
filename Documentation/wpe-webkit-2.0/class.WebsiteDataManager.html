@@ -64,7 +64,7 @@ SPDX-License-Identifier: BSD, LGPL-2.1
         <h3><a href="index.html">WPEWebKit</a></h3>
         <p>API Version: 2.0</p>
         
-        <p>Library Version: 2.52.6</p>
+        <p>Library Version: 2.54.0</p>
         
       </div>
       
@@ -99,6 +99,10 @@ SPDX-License-Identifier: BSD, LGPL-2.1
   
     <a class="method" href="method.WebsiteDataManager.get_base_data_directory.html">get_base_data_directory</a>
   
+    <a class="method" href="method.WebsiteDataManager.get_favicon_database.html">get_favicon_database</a>
+  
+    <a class="method" href="method.WebsiteDataManager.get_favicons_enabled.html">get_favicons_enabled</a>
+  
     <a class="method" href="method.WebsiteDataManager.get_itp_summary.html">get_itp_summary</a>
   
     <a class="method" href="method.WebsiteDataManager.get_itp_summary_finish.html">get_itp_summary_finish</a>
@@ -108,6 +112,8 @@ SPDX-License-Identifier: BSD, LGPL-2.1
     <a class="method" href="method.WebsiteDataManager.remove.html">remove</a>
   
     <a class="method" href="method.WebsiteDataManager.remove_finish.html">remove_finish</a>
+  
+    <a class="method" href="method.WebsiteDataManager.set_favicons_enabled.html">set_favicons_enabled</a>
   
   </div>
 </div>
@@ -182,7 +188,7 @@ SPDX-License-Identifier: BSD, LGPL-2.1
           <p>Manages data stored locally by web&nbsp;sites.</p>
 <p>You can use WebKitWebsiteDataManager to configure the local directories
 where website data will be stored. Use <code>WebKitWebsiteDataManager:base-data-directory</code>
-and <code>WebKitWebsiteDataManager:base-cache-directory</code> set a common base directory for all
+and <code>WebKitWebsiteDataManager:base-cache-directory</code> to set a common base directory for all
 website data and&nbsp;caches.</p>
 <p>A WebKitWebsiteDataManager can be ephemeral, in which case all the directory configuration
 is not needed because website data will never persist. You can create an ephemeral WebKitWebsiteDataManager
@@ -345,6 +351,26 @@ period of&nbsp;time.</p>
         </div>
       
         <div class="">
+          <h6><a href="method.WebsiteDataManager.get_favicon_database.html">webkit_website_data_manager_get_favicon_database</a></h6>
+          <div class="docblock">
+            <p>Get the <code>WebKitFaviconDatabase</code> of <code>manager</code>.</p>
+          </div>
+          <div class="docblock">
+            <p><span class="emblem available">since: 2.40</span></p>
+          </div>
+        </div>
+      
+        <div class="">
+          <h6><a href="method.WebsiteDataManager.get_favicons_enabled.html">webkit_website_data_manager_get_favicons_enabled</a></h6>
+          <div class="docblock">
+            <p>Get whether website icons are&nbsp;enabled.</p>
+          </div>
+          <div class="docblock">
+            <p><span class="emblem available">since: 2.40</span></p>
+          </div>
+        </div>
+      
+        <div class="">
           <h6><a href="method.WebsiteDataManager.get_itp_summary.html">webkit_website_data_manager_get_itp_summary</a></h6>
           <div class="docblock">
             <p>Asynchronously get the list of <code>WebKitITPThirdParty</code> seen for <code>manager</code>.</p>
@@ -391,6 +417,20 @@ period of&nbsp;time.</p>
           </div>
           <div class="docblock">
             <p><span class="emblem available">since: 2.16</span></p>
+          </div>
+        </div>
+      
+        <div class="">
+          <h6><a href="method.WebsiteDataManager.set_favicons_enabled.html">webkit_website_data_manager_set_favicons_enabled</a></h6>
+          <div class="docblock">
+            <p>Set whether website icons are enabled. Website icons are disabled by default.
+When website icons are disabled, the <code>WebKitFaviconDatabase</code> of <code>manager</code> is closed and
+its reference removed, so <code>webkit_website_data_manager_get_favicon_database()</code> will
+return <code>NULL</code>. If website icons are enabled again, a new <code>WebKitFaviconDatabase</code> will
+be&nbsp;created.</p>
+          </div>
+          <div class="docblock">
+            <p><span class="emblem available">since: 2.40</span></p>
           </div>
         </div>
       

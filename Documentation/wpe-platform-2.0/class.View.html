@@ -64,7 +64,7 @@ SPDX-License-Identifier: BSD
         <h3><a href="index.html">WPEPlatform</a></h3>
         <p>API Version: 2.0</p>
         
-        <p>Library Version: 2.52.6</p>
+        <p>Library Version: 2.54.0</p>
         
       </div>
       
@@ -280,6 +280,8 @@ SPDX-License-Identifier: BSD
           Description
           <a href="#description" class="anchor"></a>
           
+          <a class="srclink" title="go to source location" href="https://github.com/WebKit/WebKit/tree/Source/WebKit/WPEPlatform/wpe/WPEView.cpp#L46">[src]</a>
+          
         </h4>
 
         <pre><code>abstract class WPEPlatform.View : GObject.Object
@@ -288,7 +290,17 @@ SPDX-License-Identifier: BSD
 }</pre></code>
 
         <div class="docblock">
-          <p>No description available.</p>
+          <p>A view that renders the contents of a&nbsp;WebKitWebView.</p>
+<p><a href="class.View.html"><code>WPEView</code></a> is an abstract class that platform implementations derive to
+represent the surface where web content is rendered. A <a href="class.View.html"><code>WPEView</code></a> always
+belongs to a <a href="class.Display.html"><code>WPEDisplay</code></a> and is normally created automatically by a
+WebKitWebView when it is constructed with a <a href="class.Display.html"><code>WPEDisplay</code></a>.</p>
+<p>The view receives the buffers produced by the web engine through
+<a href="method.View.render_buffer.html"><code>wpe_view_render_buffer()</code></a> and notifies their state with the
+<a href="signal.View.buffer-rendered.html"><code>WPEView::buffer-rendered</code></a> and <a href="signal.View.buffer-released.html"><code>WPEView::buffer-released</code></a>
+signals. It also delivers input to the web content: platform
+implementations dispatch events with <a href="method.View.event.html"><code>wpe_view_event()</code></a>, which a
+browser application can observe through the <a href="signal.View.event.html"><code>WPEView::event</code></a>&nbsp;signal.</p>
         </div>
 
         <div class="docblock">
@@ -426,7 +438,7 @@ can be destroyed or&nbsp;reused.</p>
         <div class="">
           <h6><a href="method.View.buffers_changed.html">wpe_view_buffers_changed</a></h6>
           <div class="docblock">
-            <p>Notify that the set of graphics buffers used to render the view have&nbsp;changed.</p>
+            <p>Notify that the set of graphics buffers used to render the view has&nbsp;changed.</p>
           </div>
           <div class="docblock">
             <p></p>
@@ -536,7 +548,7 @@ can be destroyed or&nbsp;reused.</p>
         <div class="">
           <h6><a href="method.View.get_mapped.html">wpe_view_get_mapped</a></h6>
           <div class="docblock">
-            <p>Get whether <code>view</code> is mapped. A <code>WPEView</code> isa mapped if
+            <p>Get whether <code>view</code> is mapped. A <code>WPEView</code> is mapped if
 <code>WPEView:visible</code> is <code>TRUE</code> and it&#8217;s not hidden for other
 reasons, like for example when its toplevel is minimized.
 You can connect to notify::mapped signal of <code>view</code> to
@@ -634,8 +646,8 @@ absolute&nbsp;motions.</p>
         <div class="">
           <h6><a href="method.View.map.html">wpe_view_map</a></h6>
           <div class="docblock">
-            <p>Make <code>view</code> to be mapped. If <code>WPEView:visible</code> is <code>TRUE</code> and
-the view can be shown (determined by <code>WPEViewClass::can_be_mapped</code>)
+            <p>Make <code>view</code> mapped. If <code>WPEView:visible</code> is <code>TRUE</code> and
+the view can be shown (determined by <code>WPEPlatform.ViewClass.can_be_mapped</code>)
 <code>WPEView:mapped</code> will be set to <code>TRUE</code>.</p>
           </div>
           <div class="docblock">
@@ -745,7 +757,7 @@ for more&nbsp;information.</p>
         <div class="">
           <h6><a href="method.View.unmap.html">wpe_view_unmap</a></h6>
           <div class="docblock">
-            <p>Make <code>view</code> to be unmapped. This always sets the <code>WPEView:mapped</code>
+            <p>Make <code>view</code> unmapped. This always sets the <code>WPEView:mapped</code>
 property to <code>FALSE</code> and the <code>view</code> is considered to be hidden even
 if <code>WPEView:visible</code> is <code>TRUE</code>.</p>
           </div>
@@ -873,7 +885,7 @@ monitor when a <code>WPEView</code> is shown or&nbsp;hidden.</p>
             <p>Whether the view should be visible or not. This property
 can be used to show or hide a view, but setting to <code>TRUE</code> (which
 is the default) doesn&#8217;t mean it will always be shown, because
-the visbility also depends on the status of its toplevel (for
+the visibility also depends on the status of its toplevel (for
 example if the toplevel is minimized the view will be hidden).
 To know whether the view is actually visible, you can check
 <code>WPEView:mapped</code> property.</p>
@@ -940,7 +952,7 @@ and can be destroyed or&nbsp;reused.</p>
           <h6><a href="signal.View.buffers-changed.html">WPEPlatform.View::buffers-changed</a></h6>
           <div class="docblock">
             <p>Emitted to notify that the set of graphics buffers used to render
-the view have&nbsp;changed.</p>
+the view has&nbsp;changed.</p>
           </div>
           <div class="docblock">
             <p></p>
@@ -1171,7 +1183,7 @@ its value set through g_object_set_property(), g_object_set(), et&nbsp;al.</p>
       <div class="">
         <h6 id="vfunc-buffers_changed"><a href="vfunc.View.buffers_changed.html">WPEPlatform.ViewClass.buffers_changed</a></h6>
         <div class="docblock">
-          <p>Notify that the set of graphics buffers used to render the view have&nbsp;changed.</p>
+          <p>Notify that the set of graphics buffers used to render the view has&nbsp;changed.</p>
         </div>
         <div class="docblock">
           <p></p>

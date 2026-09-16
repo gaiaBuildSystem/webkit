@@ -1,196 +1,128 @@
 =================
-WPE WebKit 2.52.6
+WPE WebKit 2.54.0
 =================
 
-What's new in WPE WebKit 2.52.6?
+What's new in WPE WebKit 2.54.0?
 
-  - Improve memory usage in pages that use font variations.
-  - Allow disabling font subpixel rendering through WPESettings, which
-    is now the default setting and matches font the default rendering
-    in most desktop environments.
-  - The webkit://gpu page now respects the dark theme user preference.
-  - Fix cross compilation due to failure to pick the correct gio-unix-2.0
-    headers in certain configurations.
-  - Fix calculating data sizes of reported through WebKitWebsiteData.
-  - Fix the build with USE_SYSTEM_UNIFDEF=OFF, which still checked for
-    an installed unifdef command unconditionally.
+  - Improve the WPEPlatform documentation, adding a tutorial on how to write
+    new platform implementations and a guide to aid migration from libwpe.
+  - Take into account the layer transform when deciding the sampling options of compositing tiles.
+  - Fix toggle buttons not respecting dark mode.
+  - Fix clipping of single child layer which has filter outsets.
+  - Fix noise artifacts in Intel Arc GPUs when using the i915 driver.
+  - Fix rumble effects with versions of libmanette older than 1.0.0.
+  - Fix the build with older versions of libmanette from the 0.2.x series.
+  - Fix several crashes and rendering issues.
+
+==================
+WPE WebKit 2.53.92
+==================
+
+What's new in WPE WebKit 2.53.92?
+
+  - Fix opacity animation not damaging descendant layers.
+  - Fix expiration date of favicons in the icon database.
+  - Fix webkit_web_view_get_tls_info() that sometimes returned FALSE for valid HTTPS connections.
+  - Fix Ctrl-C failure to copy non-editable content to the clipboard.
+  - Fix documentation of webkit_web_view_call_async_javascript_function.
+  - Use a Chrome User-Agent for Prime Video.
+  - Fix the build with USE_SPIEL=ON.
+  - Fix several crashes and rendering issues.
+
+==================
+WPE WebKit 2.53.91
+==================
+
+What's new in WPE WebKit 2.53.91?
+
+  - Enable paint damage propagation by default.
+  - Handle video orientation in the Skia compositor.
+  - Do not use cached credentials when the Authorization header is present.
+  - Fix scrollbar rendering issues due to incorrect damage tracking.
+  - Add logging fallback to the standard error output when journald is not reachable.
+  - Require Ninja for building. Using the CMake Makefile generator is no longer supported.
   - Fix the build with CMake 4.4 or newer.
   - Fix several crashes and rendering issues.
 
-=================
-WPE WebKit 2.52.5
-=================
+==================
+WPE WebKit 2.53.90
+==================
 
-What's new in WPE WebKit 2.52.5?
+What's new in WPE WebKit 2.53.90?
 
-  - Fire scrollend event for instant programmatic scrolls.
-  - Increase network idle connection timeout to 115 seconds.
-  - Add User-Agent quirk for HBO Max.
-  - Make MiniBrowser exit cleanly when receiving signals and PGO profiles
-    are being gathered.
-  - Add User-Agent quirk to make WebXR work better on ikea.com.
-  - Fix the build with system malloc.
+  - Do not support rendering tiles in the main thread in accelerated compositing mode.
+  - Add magnification property to WebKitWebView to handle visual scaling.
+  - Add new API to allow setting a per-navigation custom User-Agent to WebKitWebsitePolicies.
+  - Add WEBKIT_INPUT_PURPOSE_SEARCH to the API (and conversely WPE_INPUT_PURPOSE_SEARCH in
+    WPEPlatform) which allows detecting when values of an input fields are expected to be
+    search terms.
+  - Improved platform media queries to handle prefers reduced motion, high contrast and dark theme.
+  - Improved drag-and-drop support.
+  - Allow disabling font subpixel rendering, which is now the default setting and matches font
+    the default rendering in most desktop environments.
+  - Add a feature flag to support skipping caching of pages with multimedia content in the
+    back-forward cache.
+  - Add a built-in popup menu support, used as the default implementation when the
+    WebKitWebView::show-option-menu signal is left unhandled.
+  - Add initial support for the Pointer Lock API, which may be enabled at build time with
+    the ENABLE_POINTER_LOCK CMake option.
+  - MiniBrowser now handles the SIGTERM and SIGINT signals, and exits cleanly.
   - Fix several crashes and rendering issues.
 
 =================
-WPE WebKit 2.52.4
+WPE WebKit 2.53.3
 =================
 
-What's new in WPE WebKit 2.52.4?
+What's new in WPE WebKit 2.53.3?
 
-  - Add support for half-width fonts.
-  - Add initial pointer shape support to the WPE Qt API bindings.
-  - Improve content filter compilation by avoiding file copies.
-  - Improve handling of out of disk space conditions when the NetworkProcess
-    tried to write data in caches.
-  - Improve how the CMake build system checks whether libatomic is required.
-  - Fix wheel input event handling  in the WPE Qt API bindings for
-    devices that do not report precise deltas.
-  - Fix toplevel state handling in the WPE Qt API bindings.
-  - Fix painting scrollbars when their width changes.
-  - Fix cancellation of touch input events when touch devices are no
-    longer available.
-  - Fix playback of certain YouTube videos with low frame rates.
-  - Fix webkit://gpu not working in systems where neither libGL.so.1
-    nor libOpenGL.so.0 are available.
-  - Fix the build with librice 0.4 or newer when the GStreamer WebRTC
-    backend is enabled at build configuration time.
-  - Fix the build with USE_GBM=OFF.
+  - Switch web process compositor to use Skia instead of TextureMapper.
+  - Fix missing glyph before ZWJ/ZWNJ if no font is found for the cluster.
+  - Improve memory usage by reducing the size of the style matcher cache.
+  - Add support for half width fonts.
+  - Add spell checking support using the Enchant library, which can be toggled
+    at build configuration time using the ENABLE_SPELLCHECKING CMake option.
+  - Support time zone change notifications on Linux.
   - Fix several crashes and rendering issues.
 
 =================
-WPE WebKit 2.52.3
+WPE WebKit 2.53.2
 =================
 
-What's new in WPE WebKit 2.52.3?
+What's new in WPE WebKit 2.53.2?
 
-  - Add support for the "scrollbar-color" CSS property.
-  - Add WPEPlatform setting to toggle overlay scrollbars.
-  - Fix some emoji glyphs being rendered as missing glyph boxes.
-  - Fix web view focus handling for touch input in the built-in
-    WPEPlatform Wayland implementation.
-  - Fix linking the WPE Qt binding in some cases due to undefined symbols.
-  - Fix JavaScriptCore crashes on architectures other than x86_64.
-  - Fix the build on s390x.
+  - Only use DMA-BUF mapping for writing to the GPU atlas when possible.
+  - Do not resolve '-apple-system' font to default system font.
+  - Set real time limits when not using the portal.
+  - Report support for supported non-AAC mp4a codecs.
+  - Add cursor shape support in the WPE Qt platform implementation.
+  - Fix toplevel state handling in the WPE Qt platform implementation.
+  - Fix wheel event handling in the WPE Qt platform implementation.
+  - Fix the build when targeting Android.
   - Fix several crashes and rendering issues.
 
 =================
-WPE WebKit 2.52.2
+WPE WebKit 2.53.1
 =================
 
-What's new in WPE WebKit 2.52.2?
+What's new in WPE WebKit 2.53.1?
 
+  - Remove the option to use Cairo for 2D rendering.
+  - Implement GPU atlas creation and replay substitution for batched raster
+    image uploads.
   - Improve handling of real-time threads.
-  - Improve focus handling in the WPE Qt binding.
-  - Allow QML code to invoke WPEQtView::webView() in the WPE Qt binding,
-    which allows using the public C API as well.
-  - Fix the WPE Qt binding build with Qt 6.9 or newer.
-  - Fix scrollbar rendering glitches visible in some GPU configurations.
+  - Improve non accelerated composited mode by using the same buffer sharing
+    implementation as accelerated mode.
+  - Add new API for page favicons.
+  - Add webkit_feature_list_find() to the public API.
+  - Add new WPEPlatform API to notify of changes in buffers used to render
+    the contents of a WPEView.
+  - Add WPEPlatform setting to toggle overlay scrollbars.
+  - Fix web view focus handling for touch input in the built-in WPEPlatform
+    Wayland implementation.
   - Fix V4L2 hardware accelerated media codecs now working due to overly
     restrictive sandbox device access rules.
-  - Fix the build with ENABLE_BREAKPAD=ON.
-  - Partially fix the build in BSD and other non-Linux Unix systems.
-  - Fix several crashes and rendering issues.
-
-=================
-WPE WebKit 2.52.1
-=================
-
-What's new in WPE WebKit 2.52.1?
-
-  - Reduce the amount of useless MPRIS notifications produced by MediaSesion
-    when the information about media being played is incomplete.
-  - Support turning off USE_GSTREAMER to configure the build with all multimedia
-    features disabled.
-  - Add Sysprof marks for mouse events.
-  - Fix MediaSession icon for iheart.com not being displayed.
-  - Fix the build with USE_GSTREAMER_GL disabled.
-  - Fix the build with librice version 0.3.0 or newer.
-  - Fix several crashes and rendering issues.
-
-=================
-WPE WebKit 2.52.0
-=================
-
-What's new in WPE WebKit 2.52.0?
-
-  - Avoid continuous D-Bus connection attempts when the bus is not available
-    when trying to setting up the MPRIS MediaSession backend.
-  - Ensure that "scrollend" events are correctly emitted after scroll animations.
-  - Make scrolling with touch input smoother for small movements.
-  - Fix estimated load progress of downloads when the server-provided value for
-    the Content-Length value is wrong.
-  - Fix the build with ENABLE_BREAKPAD set.
-  - Fix several crashes and rendering issues.
-
-==================
-WPE WebKit 2.51.93
-==================
-
-What's new in WPE WebKit 2.51.93?
-
-  - Make text look like in other browsers by blending in linear color space.
-  - Avoid composition for non visible layers with running animations.
-  - Disable spawning the GStreamer registry scanner on Android.
-  - Fix EGL display initialization on Android.
-  - Fix several crashes and rendering issues.
-
-==================
-WPE WebKit 2.51.92
-==================
-
-What's new in WPE WebKit 2.51.92?
-
-  - Fix PDF rendering broken by the accelerated 2D canvas performance improvements.
-  - Fix flickering while scrolling in some edge cases.
-  - Support for rotation and mirroring in internal WebCodecs encoder.
-  - System fallback font selection no longer takes style into account.
-  - Fix page scrolling at faster speed when scrolling with more than one
-    touch point in effect when using WPEPlatform.
-  - Fix gamepad input by properly checking the active state for toplevels when
-    using WPEPlatform.
-  - Fix several crashes and rendering issues.
-
-==================
-WPE WebKit 2.51.91
-==================
-
-What's new in WPE WebKit 2.51.91?
-
-  - Disable GPU process by default.
-  - Improve async scrolling when main thread is busy by avoiding locks and rendering the
-    scrollbars from the scrolling thread.
-  - Fix the build with old versions of libdrm.
-  - Fix the build on i386.
-  - Fix the build on Android.
-  - Fix several crashes and rendering issues.
-
-==================
-WPE WebKit 2.51.90
-==================
-
-What's new in WPE WebKit 2.51.90?
-
-  - Improve performance of accelerated 2D canvas by recording operations
-    for batched replay.
-  - Remove the WPE Qt5 API binding. The Qt6 API is still available.
-  - Add support to optinally use the WOFF2 support from FreeType. When enabled, the
-    libwoff2 library is not needed.
-  - Add support for damage propagation in non-composited mode.
-  - Add webkit_context_menu_get_position() and webkit_context_menu_item_get_title().
-  - Add hyphenation support through libhyphen. The feature may be toggled at build
-    time via the USE_LIBHYPHEN CMake option.
-  - Add WPEPlatform API to notify of graphics buffers configuration changes for a WPEView.
-  - Add WPEPlatform API to create topleves using wpe_display_create_toplevel().
-  - When using WPEPlatform, rendering of web views is now paused while they are detached
-    from a WPEToplevel.
-  - Change context menu behaviour to match the GTK port more closely.
-  - Change WPEScreenSyncObserver to support multiple callbacks.
-  - Fix handling of touch scrolling in builds configured with ENABLE_WPE_LEGACY_API=OFF.
-  - Fix introspection annotations in wpe_buffer_formats_builder_end() to properly
-    indicate ownership of the passed WPEBufferFormatsBuilder reference.
-  - Fix web process translatable strings to follow system locale.
-  - Fix DMA-BUF buffers leaked with GTK3 when the web view is destroyed.
+  - Fix linking the WPE Qt binding in some cases due to undefined symbols.
+  - Support PGO features in regular CMake builds.
   - Fix several crashes and rendering issues.
 
 =================

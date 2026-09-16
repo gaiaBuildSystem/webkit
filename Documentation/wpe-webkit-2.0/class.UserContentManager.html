@@ -64,7 +64,7 @@ SPDX-License-Identifier: BSD, LGPL-2.1
         <h3><a href="index.html">WPEWebKit</a></h3>
         <p>API Version: 2.0</p>
         
-        <p>Library Version: 2.52.6</p>
+        <p>Library Version: 2.54.0</p>
         
       </div>
       
@@ -395,7 +395,7 @@ they will affect the web pages loaded&nbsp;afterwards.</p>
             <p>Removes a filter from the given <code>WebKitUserContentManager</code>.</p>
           </div>
           <div class="docblock">
-            <p></p>
+            <p><span class="emblem available">since: 2.24</span></p>
           </div>
         </div>
       
@@ -476,8 +476,8 @@ If <code>NULL</code> is passed as the <code>world_name</code>, the default world
           <h6><a href="signal.UserContentManager.script-message-received.html">WPEWebKit.UserContentManager::script-message-received</a></h6>
           <div class="docblock">
             <p>This signal is emitted when JavaScript in a web view calls
-<code>window.webkit.messageHandlers.<name>.postMessage()</code>, after registering
-<code><name></code> using&nbsp;webkit_user_content_manager_register_script_message_handler().</p>
+<code>window.webkit.messageHandlers.&lt;name&gt;.postMessage()</code>, after registering
+<code>&lt;name&gt;</code> using&nbsp;webkit_user_content_manager_register_script_message_handler().</p>
           </div>
           <div class="docblock">
             <p><span class="emblem available">since: 2.8</span></p>
@@ -488,8 +488,8 @@ If <code>NULL</code> is passed as the <code>world_name</code>, the default world
           <h6><a href="signal.UserContentManager.script-message-with-reply-received.html">WPEWebKit.UserContentManager::script-message-with-reply-received</a></h6>
           <div class="docblock">
             <p>This signal is emitted when JavaScript in a web view calls
-<code>window.webkit.messageHandlers.<name>.postMessage()</code>, after registering
-<code><name></code> using&nbsp;webkit_user_content_manager_register_script_message_handler_with_reply().</p>
+<code>window.webkit.messageHandlers.&lt;name&gt;.postMessage()</code>, after registering
+<code>&lt;name&gt;</code> using&nbsp;webkit_user_content_manager_register_script_message_handler_with_reply().</p>
           </div>
           <div class="docblock">
             <p><span class="emblem available">since: 2.40</span></p>

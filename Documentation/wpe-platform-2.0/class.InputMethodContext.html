@@ -64,7 +64,7 @@ SPDX-License-Identifier: BSD
         <h3><a href="index.html">WPEPlatform</a></h3>
         <p>API Version: 2.0</p>
         
-        <p>Library Version: 2.52.6</p>
+        <p>Library Version: 2.54.0</p>
         
       </div>
       
@@ -353,7 +353,7 @@ should be done for this key&nbsp;event.</p>
         <div class="">
           <h6><a href="method.InputMethodContext.focus_in.html">wpe_input_method_context_focus_in</a></h6>
           <div class="docblock">
-            <p>Notify <code>context</code> that input associated has gained&nbsp;focus.</p>
+            <p>Notify <code>context</code> that the associated input has gained&nbsp;focus.</p>
           </div>
           <div class="docblock">
             <p></p>
@@ -363,7 +363,7 @@ should be done for this key&nbsp;event.</p>
         <div class="">
           <h6><a href="method.InputMethodContext.focus_out.html">wpe_input_method_context_focus_out</a></h6>
           <div class="docblock">
-            <p>Notify <code>context</code> that input associated has lost&nbsp;focus.</p>
+            <p>Notify <code>context</code> that the associated input has lost&nbsp;focus.</p>
           </div>
           <div class="docblock">
             <p></p>
@@ -383,7 +383,7 @@ should be done for this key&nbsp;event.</p>
         <div class="">
           <h6><a href="method.InputMethodContext.get_input_hints.html">wpe_input_method_context_get_input_hints</a></h6>
           <div class="docblock">
-            <p>Get hints of <code>context</code> that allow input methods to fine-tune their&nbsp;behaviour.</p>
+            <p>Get hints of <code>context</code> that allow input methods to fine-tune their&nbsp;behavior.</p>
           </div>
           <div class="docblock">
             <p></p>
@@ -433,7 +433,7 @@ should be done for this key&nbsp;event.</p>
         <div class="">
           <h6><a href="method.InputMethodContext.set_cursor_area.html">wpe_input_method_context_set_cursor_area</a></h6>
           <div class="docblock">
-            <p>Notify <code>context</code> that cursor area changed in input&nbsp;associated.</p>
+            <p>Notify <code>context</code> that the cursor area changed in the associated&nbsp;input.</p>
           </div>
           <div class="docblock">
             <p></p>
@@ -443,7 +443,7 @@ should be done for this key&nbsp;event.</p>
         <div class="">
           <h6><a href="method.InputMethodContext.set_input_hints.html">wpe_input_method_context_set_input_hints</a></h6>
           <div class="docblock">
-            <p>Set hints of <code>context</code> that allow input methods to fine-tune their&nbsp;behaviour.</p>
+            <p>Set hints of <code>context</code> that allow input methods to fine-tune their&nbsp;behavior.</p>
           </div>
           <div class="docblock">
             <p></p>
@@ -504,7 +504,7 @@ should be done for this key&nbsp;event.</p>
           <h6><a href="property.InputMethodContext.input-hints.html">WPEPlatform.InputMethodContext:input-hints</a></h6>
           <div class="docblock">
             <p>Additional hints that allow input methods to fine-tune
-their&nbsp;behaviour.</p>
+their&nbsp;behavior.</p>
           </div>
           <div class="docblock">
             <p></p>
@@ -524,7 +524,7 @@ their&nbsp;behaviour.</p>
         <div class="">
           <h6><a href="property.InputMethodContext.view.html">WPEPlatform.InputMethodContext:view</a></h6>
           <div class="docblock">
-            <p>The <code>WPEView</code> associated to the <code>WPEInputMethodContext</code>.</p>
+            <p>The <code>WPEView</code> associated with the <code>WPEInputMethodContext</code>.</p>
           </div>
           <div class="docblock">
             <p></p>
@@ -581,7 +581,7 @@ If <code>offset</code> is a negative value, it means a position before the&nbsp;
           <div class="docblock">
             <p>Emitted whenever the preedit sequence currently being entered has changed.
 It is also emitted at the end of a preedit sequence, in which case
-<code>wpe_input_method_context_get_preedit()</code> returns the empty&nbsp;string.</p>
+<code>wpe_input_method_context_get_preedit_string()</code> returns the empty&nbsp;string.</p>
           </div>
           <div class="docblock">
             <p></p>
@@ -601,7 +601,7 @@ It is also emitted at the end of a preedit sequence, in which case
         <div class="">
           <h6><a href="signal.InputMethodContext.preedit-started.html">WPEPlatform.InputMethodContext::preedit-started</a></h6>
           <div class="docblock">
-            No description available.
+            <p>Emitted when a new preediting sequence&nbsp;starts.</p>
           </div>
           <div class="docblock">
             <p></p>
@@ -771,7 +771,7 @@ should be done for this key&nbsp;event.</p>
       <div class="">
         <h6 id="vfunc-focus_in"><a href="vfunc.InputMethodContext.focus_in.html">WPEPlatform.InputMethodContextClass.focus_in</a></h6>
         <div class="docblock">
-          <p>Notify <code>context</code> that input associated has gained&nbsp;focus.</p>
+          <p>Notify <code>context</code> that the associated input has gained&nbsp;focus.</p>
         </div>
         <div class="docblock">
           <p></p>
@@ -781,7 +781,7 @@ should be done for this key&nbsp;event.</p>
       <div class="">
         <h6 id="vfunc-focus_out"><a href="vfunc.InputMethodContext.focus_out.html">WPEPlatform.InputMethodContextClass.focus_out</a></h6>
         <div class="docblock">
-          <p>Notify <code>context</code> that input associated has lost&nbsp;focus.</p>
+          <p>Notify <code>context</code> that the associated input has lost&nbsp;focus.</p>
         </div>
         <div class="docblock">
           <p></p>
@@ -811,7 +811,7 @@ should be done for this key&nbsp;event.</p>
       <div class="">
         <h6 id="vfunc-set_cursor_area"><a href="vfunc.InputMethodContext.set_cursor_area.html">WPEPlatform.InputMethodContextClass.set_cursor_area</a></h6>
         <div class="docblock">
-          <p>Notify <code>context</code> that cursor area changed in input&nbsp;associated.</p>
+          <p>Notify <code>context</code> that the cursor area changed in the associated&nbsp;input.</p>
         </div>
         <div class="docblock">
           <p></p>

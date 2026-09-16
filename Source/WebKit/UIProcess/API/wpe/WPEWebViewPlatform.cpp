@@ -36,24 +36,16 @@
 #include "NativeWebWheelEvent.h"
 #include "ScreenManager.h"
 #include "UIGamepadProvider.h"
+#include "ViewSnapshotStore.h"
 #include "WebPreferences.h"
 #include <WebCore/Cursor.h>
 #include <WebCore/NativeImage.h>
 #include <WebCore/SystemSettings.h>
 #include <wtf/glib/GUniquePtr.h>
 
-#if USE(CAIRO)
-#include <WebCore/RefPtrCairo.h>
-#include <cairo.h>
-#endif
-
-#if USE(SKIA)
-#include "ViewSnapshotStore.h"
-
 WTF_IGNORE_WARNINGS_IN_THIRD_PARTY_CODE_BEGIN
 #include <skia/core/SkPixmap.h>
 WTF_IGNORE_WARNINGS_IN_THIRD_PARTY_CODE_END
-#endif
 
 namespace WKWPE {
 using namespace WebKit;
@@ -380,9 +372,15 @@ gboolean ViewPlatform::handleEvent(WPEEvent* event)
     case WPE_EVENT_POINTER_UP:
     case WPE_EVENT_POINTER_MOVE:
     case WPE_EVENT_POINTER_ENTER:
-    case WPE_EVENT_POINTER_LEAVE:
-        page().handleMouseEvent(WebKit::NativeWebMouseEvent(event));
+    case WPE_EVENT_POINTER_LEAVE: {
+        WebKit::NativeWebMouseEvent mouseEvent(event);
+#if ENABLE(DRAG_SUPPORT)
+        if (updateDrag(mouseEvent))
+            return TRUE;
+#endif
+        page().handleMouseEvent(mouseEvent);
         return TRUE;
+    }
     case WPE_EVENT_SCROLL:
         page().handleNativeWheelEvent(WebKit::NativeWebWheelEvent(event));
         return TRUE;
@@ -603,25 +601,6 @@ void ViewPlatform::setCursor(const WebCore::Cursor& cursor)
         return;
     }
 
-#if USE(CAIRO)
-    ASSERT(cursor.type() == WebCore::Cursor::Type::Custom);
-    auto image = cursor.image();
-    auto nativeImage = image->currentNativeImage();
-    if (!nativeImage)
-        return;
-
-    auto surface = nativeImage->platformImage();
-    auto width = cairo_image_surface_get_width(surface.get());
-    auto height = cairo_image_surface_get_height(surface.get());
-    auto stride = cairo_image_surface_get_stride(surface.get());
-    auto* data = cairo_image_surface_get_data(surface.get());
-    GRefPtr<GBytes> bytes = adoptGRef(g_bytes_new_with_free_func(data, height * stride, [](gpointer data) {
-        cairo_surface_destroy(static_cast<cairo_surface_t*>(data));
-    }, surface.leakRef()));
-
-    WebCore::IntPoint hotspot = WebCore::determineHotSpot(image.get(), cursor.hotSpot());
-    wpe_view_set_cursor_from_bytes(m_wpeView.get(), bytes.get(), width, height, stride, hotspot.x(), hotspot.y());
-#elif USE(SKIA)
     auto nativeImage = cursor.image()->currentNativeImage();
     if (!nativeImage)
         return;
@@ -637,7 +616,6 @@ void ViewPlatform::setCursor(const WebCore::Cursor& cursor)
 
     WebCore::IntPoint hotspot = WebCore::determineHotSpot(cursor.image().get(), cursor.hotSpot());
     wpe_view_set_cursor_from_bytes(m_wpeView.get(), bytes.get(), pixmap.width(), pixmap.height(), pixmap.rowBytes(), hotspot.x(), hotspot.y());
-#endif
 }
 
 #if ENABLE(POINTER_LOCK)
@@ -673,12 +651,10 @@ void ViewPlatform::callAfterNextPresentationUpdate(CompletionHandler<void()>&& c
     }
 }
 
-#if USE(SKIA)
 Expected<Ref<ViewSnapshot>, String> ViewPlatform::takeViewSnapshot(std::optional<WebCore::IntRect>&& clipRect)
 {
     return m_backingStore->takeSnapshot(WTF::move(clipRect));
 }
-#endif
 
 } // namespace WKWPE
 

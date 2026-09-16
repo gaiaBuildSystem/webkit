@@ -64,7 +64,7 @@ SPDX-License-Identifier: BSD
         <h3><a href="index.html">WPEPlatformDRM</a></h3>
         <p>API Version: 2.0</p>
         
-        <p>Library Version: 2.52.6</p>
+        <p>Library Version: 2.54.0</p>
         
       </div>
       
@@ -123,6 +123,8 @@ SPDX-License-Identifier: BSD
           Description
           <a href="#description" class="anchor"></a>
           
+          <a class="srclink" title="go to source location" href="https://github.com/WebKit/WebKit/tree/Source/WebKit/WPEPlatform/wpe/drm/WPEViewDRM.cpp#L52">[src]</a>
+          
         </h4>
 
         <pre><code>final class WPEPlatformDRM.ViewDRM : WPEPlatform.View
@@ -131,7 +133,10 @@ SPDX-License-Identifier: BSD
 }</pre></code>
 
         <div class="docblock">
-          <p>No description available.</p>
+          <p>A <a href="javascript:void(0)" data-namespace="WPEPlatform" data-link="class.View.html" class="external"><code>WPEView</code></a> implementation for <span class="caps">DRM</span>/<span class="caps">KMS</span>.</p>
+<p><a href="class.ViewDRM.html"><code>WPEViewDRM</code></a> is the <a href="javascript:void(0)" data-namespace="WPEPlatform" data-link="class.View.html" class="external"><code>WPEView</code></a> implementation used by
+<a href="class.DisplayDRM.html"><code>WPEDisplayDRM</code></a>. It displays the web view contents by scanning out
+buffers directly to the <span class="caps">DRM</span>&nbsp;device.</p>
         </div>
 
         <div class="docblock">
@@ -319,7 +324,7 @@ monitor when a <code>WPEView</code> is shown or&nbsp;hidden.</p>
               <p>Whether the view should be visible or not. This property
 can be used to show or hide a view, but setting to <code>TRUE</code> (which
 is the default) doesn&#8217;t mean it will always be shown, because
-the visbility also depends on the status of its toplevel (for
+the visibility also depends on the status of its toplevel (for
 example if the toplevel is minimized the view will be hidden).
 To know whether the view is actually visible, you can check
 <code>WPEView:mapped</code> property.</p>
@@ -362,7 +367,7 @@ and can be destroyed or&nbsp;reused.</p>
             </div><h6><a class="external" href="javascript:void(0)" data-namespace="WPEPlatform" data-link="signal.View.buffers-changed.html">WPEView::buffers-changed</a></h6>
             <div class="docblock">
               <p>Emitted to notify that the set of graphics buffers used to render
-the view have&nbsp;changed.</p>
+the view has&nbsp;changed.</p>
             </div><h6><a class="external" href="javascript:void(0)" data-namespace="WPEPlatform" data-link="signal.View.closed.html">WPEView::closed</a></h6>
             <div class="docblock">
               <p>Emitted when <code>view</code> has been&nbsp;closed.</p>

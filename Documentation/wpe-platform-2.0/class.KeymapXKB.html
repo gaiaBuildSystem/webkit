@@ -64,7 +64,7 @@ SPDX-License-Identifier: BSD
         <h3><a href="index.html">WPEPlatform</a></h3>
         <p>API Version: 2.0</p>
         
-        <p>Library Version: 2.52.6</p>
+        <p>Library Version: 2.54.0</p>
         
       </div>
       
@@ -145,6 +145,8 @@ SPDX-License-Identifier: BSD
           Description
           <a href="#description" class="anchor"></a>
           
+          <a class="srclink" title="go to source location" href="https://github.com/WebKit/WebKit/tree/Source/WebKit/WPEPlatform/wpe/WPEKeymapXKB.cpp#L37">[src]</a>
+          
         </h4>
 
         <pre><code>final class WPEPlatform.KeymapXKB : WPEPlatform.Keymap
@@ -153,7 +155,11 @@ SPDX-License-Identifier: BSD
 }</pre></code>
 
         <div class="docblock">
-          <p>No description available.</p>
+          <p>A <a href="class.Keymap.html"><code>WPEKeymap</code></a> implementation based on <span class="caps">XKB</span>.</p>
+<p><a href="class.KeymapXKB.html"><code>WPEKeymapXKB</code></a> is the <a href="class.Keymap.html"><code>WPEKeymap</code></a> implementation used by the built-in
+platforms. It is backed by libxkbcommon; use
+<a href="method.KeymapXKB.get_xkb_keymap.html"><code>wpe_keymap_xkb_get_xkb_keymap()</code></a> and <a href="method.KeymapXKB.get_xkb_state.html"><code>wpe_keymap_xkb_get_xkb_state()</code></a>
+to access the underlying <code>xkb_keymap</code> and <code>xkb_state</code>.</p>
         </div>
 
         <div class="docblock">
@@ -323,7 +329,7 @@ SPDX-License-Identifier: BSD
           <h5 style="display:block;">Methods inherited from <a href="class.Keymap.html">WPEKeymap</a> (3)</h5><div class="docblock">
           
             <h6><a href="method.Keymap.get_entries_for_keyval.html">wpe_keymap_get_entries_for_keyval</a></h6><div class="docblock">
-              No description available.
+              <p>Get the <code>keymap</code> list of keycode/group/level combinations that will generate <code>keyval</code>.</p>
             </div>
             <div class="docblock">
               <p></p>

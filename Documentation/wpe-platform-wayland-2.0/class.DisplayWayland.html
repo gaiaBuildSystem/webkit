@@ -64,7 +64,7 @@ SPDX-License-Identifier: BSD
         <h3><a href="index.html">WPEPlatformWayland</a></h3>
         <p>API Version: 2.0</p>
         
-        <p>Library Version: 2.52.6</p>
+        <p>Library Version: 2.54.0</p>
         
       </div>
       
@@ -147,6 +147,8 @@ SPDX-License-Identifier: BSD
           Description
           <a href="#description" class="anchor"></a>
           
+          <a class="srclink" title="go to source location" href="https://github.com/WebKit/WebKit/tree/Source/WebKit/WPEPlatform/wpe/wayland/WPEDisplayWayland.cpp#L73">[src]</a>
+          
         </h4>
 
         <pre><code>final class WPEPlatformWayland.DisplayWayland : WPEPlatform.Display
@@ -155,7 +157,15 @@ SPDX-License-Identifier: BSD
 }</pre></code>
 
         <div class="docblock">
-          <p>No description available.</p>
+          <p>A <a href="javascript:void(0)" data-namespace="WPEPlatform" data-link="class.Display.html" class="external"><code>WPEDisplay</code></a> implementation for&nbsp;Wayland.</p>
+<p><a href="class.DisplayWayland.html"><code>WPEDisplayWayland</code></a> is the built-in <a href="javascript:void(0)" data-namespace="WPEPlatform" data-link="class.Display.html" class="external"><code>WPEDisplay</code></a>
+implementation for the Wayland windowing system. Use
+<a href="ctor.DisplayWayland.new.html"><code>wpe_display_wayland_new()</code></a> to create a new instance and
+<a href="method.DisplayWayland.connect.html"><code>wpe_display_wayland_connect()</code></a> to connect to a particular Wayland display
+by name. The underlying Wayland objects can be accessed with
+<a href="method.DisplayWayland.get_wl_display.html"><code>wpe_display_wayland_get_wl_display()</code></a>,
+<a href="method.DisplayWayland.get_wl_compositor.html"><code>wpe_display_wayland_get_wl_compositor()</code></a> and
+<a href="method.DisplayWayland.get_wl_shm.html"><code>wpe_display_wayland_get_wl_shm()</code></a>.</p>
         </div>
 
         <div class="docblock">

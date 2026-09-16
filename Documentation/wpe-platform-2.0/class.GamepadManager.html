@@ -64,7 +64,7 @@ SPDX-License-Identifier: BSD
         <h3><a href="index.html">WPEPlatform</a></h3>
         <p>API Version: 2.0</p>
         
-        <p>Library Version: 2.52.6</p>
+        <p>Library Version: 2.54.0</p>
         
       </div>
       
@@ -147,6 +147,8 @@ SPDX-License-Identifier: BSD
           Description
           <a href="#description" class="anchor"></a>
           
+          <a class="srclink" title="go to source location" href="https://github.com/WebKit/WebKit/tree/Source/WebKit/WPEPlatform/wpe/WPEGamepadManager.cpp#L33">[src]</a>
+          
         </h4>
 
         <pre><code>abstract class WPEPlatform.GamepadManager : GObject.Object
@@ -155,7 +157,13 @@ SPDX-License-Identifier: BSD
 }</pre></code>
 
         <div class="docblock">
-          <p>No description available.</p>
+          <p>Tracks the available&nbsp;gamepads.</p>
+<p><a href="class.GamepadManager.html"><code>WPEGamepadManager</code></a> is an abstract class that platform implementations derive
+to track the set of connected <a href="class.Gamepad.html"><code>WPEGamepad</code></a> devices. Create the manager for a
+display with <a href="method.Display.create_gamepad_manager.html"><code>wpe_display_create_gamepad_manager()</code></a>.</p>
+<p>It notifies device hotplugging with the
+<a href="signal.GamepadManager.device-added.html"><code>WPEGamepadManager::device-added</code></a> and
+<a href="signal.GamepadManager.device-removed.html"><code>WPEGamepadManager::device-removed</code></a>&nbsp;signals.</p>
         </div>
 
         <div class="docblock">
@@ -325,7 +333,7 @@ it was&nbsp;present.</p>
         <div class="">
           <h6><a href="signal.GamepadManager.device-removed.html">WPEPlatform.GamepadManager::device-removed</a></h6>
           <div class="docblock">
-            <p>Emitted after a gaempad device is&nbsp;removed.</p>
+            <p>Emitted after a gamepad device is&nbsp;removed.</p>
           </div>
           <div class="docblock">
             <p></p>

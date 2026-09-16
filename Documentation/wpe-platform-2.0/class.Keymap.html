@@ -64,7 +64,7 @@ SPDX-License-Identifier: BSD
         <h3><a href="index.html">WPEPlatform</a></h3>
         <p>API Version: 2.0</p>
         
-        <p>Library Version: 2.52.6</p>
+        <p>Library Version: 2.54.0</p>
         
       </div>
       
@@ -149,6 +149,8 @@ SPDX-License-Identifier: BSD
           Description
           <a href="#description" class="anchor"></a>
           
+          <a class="srclink" title="go to source location" href="https://github.com/WebKit/WebKit/tree/Source/WebKit/WPEPlatform/wpe/WPEKeymap.cpp#L31">[src]</a>
+          
         </h4>
 
         <pre><code>abstract class WPEPlatform.Keymap : GObject.Object
@@ -157,7 +159,13 @@ SPDX-License-Identifier: BSD
 }</pre></code>
 
         <div class="docblock">
-          <p>No description available.</p>
+          <p>A keyboard&nbsp;mapping.</p>
+<p><a href="class.Keymap.html"><code>WPEKeymap</code></a> is an abstract class that platform implementations derive to
+translate between hardware keycodes and key symbols, and to track the state
+of modifier keys. Get the keymap of a display with <a href="method.Display.get_keymap.html"><code>wpe_display_get_keymap()</code></a>.</p>
+<p>Use <a href="method.Keymap.get_entries_for_keyval.html"><code>wpe_keymap_get_entries_for_keyval()</code></a> and
+<a href="method.Keymap.translate_keyboard_state.html"><code>wpe_keymap_translate_keyboard_state()</code></a> to convert between keycodes and
+key&nbsp;symbols.</p>
         </div>
 
         <div class="docblock">
@@ -262,7 +270,7 @@ SPDX-License-Identifier: BSD
         <div class="">
           <h6><a href="method.Keymap.get_entries_for_keyval.html">wpe_keymap_get_entries_for_keyval</a></h6>
           <div class="docblock">
-            No description available.
+            <p>Get the <code>keymap</code> list of keycode/group/level combinations that will generate <code>keyval</code>.</p>
           </div>
           <div class="docblock">
             <p></p>
@@ -433,7 +441,7 @@ its value set through g_object_set_property(), g_object_set(), et&nbsp;al.</p>
       <div class="">
         <h6 id="vfunc-get_entries_for_keyval"><a href="vfunc.Keymap.get_entries_for_keyval.html">WPEPlatform.KeymapClass.get_entries_for_keyval</a></h6>
         <div class="docblock">
-          No description available.
+          <p>Get the <code>keymap</code> list of keycode/group/level combinations that will generate <code>keyval</code>.</p>
         </div>
         <div class="docblock">
           <p></p>

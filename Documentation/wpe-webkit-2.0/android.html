@@ -64,7 +64,7 @@ SPDX-License-Identifier: BSD, LGPL-2.1
         <h3><a href="index.html">WPEWebKit</a></h3>
         <p>API Version: 2.0</p>
         
-        <p>Library Version: 2.52.6</p>
+        <p>Library Version: 2.54.0</p>
         
       </div>
       
@@ -109,7 +109,7 @@ is provided by the separate
 <p>Prebuilt packages produced by the <span class="caps">WPE</span> Android project are readily available
 as
 <a href="https://central.sonatype.com/artifact/org.wpewebkit.wpeview/wpeview">org.wpewebkit.wpeview</a>
-at the <a href="https://central.sonatype.com/">Maven Central</a> repository. Using these
+at the <a href="https://central.sonatype.com/">Maven Central</a> repository. Using this
 package is the recommended way of using <span class="caps">WPE</span> WebKit to develop Android
 applications that embed <span class="caps">WPE</span> WebKit web&nbsp;views.</p>
 <h2 id="logging">Logging<a class="md-anchor" href="#logging" title="Permanent link"></a></h2>
@@ -120,12 +120,12 @@ properties, and <code>logcat</code> may be used to read log&nbsp;entries:</p>
 adb<span class="w"> </span>logcat<span class="w"> </span>-s<span class="w"> </span>WPEWebKit
 </code></pre></div>
 
-<p>The <code>WEBKIT_DEBUG</code> <a href="environment.html">environment variable</a> is replaced by the
+<p>The <code>WEBKIT_DEBUG</code> <a href="environment-variables.html">environment variable</a> is replaced by the
 <code>debug.WPEWebKit.log</code> system property to configure logging&nbsp;channels:</p>
 <div class="codehilite"><pre><span></span><code>adb<span class="w"> </span>shell<span class="w"> </span>setprop<span class="w"> </span>debug.WPEWebKit.log<span class="w"> </span><span class="s1">&#39;Process,Media=error&#39;</span>
 </code></pre></div>
 
-<p>Using the <code>persist.</code> prefix may be added to system properties to store
+<p>The <code>persist.</code> prefix may be added to system properties to store
 settings across device&nbsp;reboots.</p>
     </div>
   </section>

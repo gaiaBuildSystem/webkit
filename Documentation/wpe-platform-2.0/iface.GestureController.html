@@ -64,7 +64,7 @@ SPDX-License-Identifier: BSD
         <h3><a href="index.html">WPEPlatform</a></h3>
         <p>API Version: 2.0</p>
         
-        <p>Library Version: 2.52.6</p>
+        <p>Library Version: 2.54.0</p>
         
       </div>
       
@@ -167,7 +167,7 @@ SPDX-License-Identifier: BSD
           <p>A gesture&nbsp;controller.</p>
 <p>This interface enables implementing custom gesture detection algorithms.
 Objects of classes implementing this interface can be supplied to
-<code>WPEView</code> so that they are being used instead of the default gesture&nbsp;detector.</p>
+<code>WPEView</code> so that they are used instead of the default gesture&nbsp;detector.</p>
         </div>
 
         <div class="docblock">
@@ -249,7 +249,8 @@ a position, <code>FALSE</code> is&nbsp;returned.</p>
         <div class="">
           <h6><a href="method.GestureController.handle_event.html">wpe_gesture_controller_handle_event</a></h6>
           <div class="docblock">
-            <p>Get the gesture detected by <code>controller</code> if any was detected during processing of <code>event</code>.</p>
+            <p>Process <code>event</code> with <code>controller</code> to detect gestures. The detected gesture, if any,
+can then be retrieved with&nbsp;wpe_gesture_controller_get_gesture().</p>
           </div>
           <div class="docblock">
             <p></p>
@@ -458,7 +459,8 @@ a position, <code>FALSE</code> is&nbsp;returned.</p>
         <div class="">
           <h6 id="vfunc-handle_event"><a href="vfunc.GestureController.handle_event.html">WPEPlatform.GestureController.handle_event</a></h6>
           <div class="docblock">
-            <p>Get the gesture detected by <code>controller</code> if any was detected during processing of <code>event</code>.</p>
+            <p>Process <code>event</code> with <code>controller</code> to detect gestures. The detected gesture, if any,
+can then be retrieved with&nbsp;wpe_gesture_controller_get_gesture().</p>
           </div>
           <div class="docblock">
             <p></p>

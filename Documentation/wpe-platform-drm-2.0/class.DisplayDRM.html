@@ -64,7 +64,7 @@ SPDX-License-Identifier: BSD
         <h3><a href="index.html">WPEPlatformDRM</a></h3>
         <p>API Version: 2.0</p>
         
-        <p>Library Version: 2.52.6</p>
+        <p>Library Version: 2.54.0</p>
         
       </div>
       
@@ -147,6 +147,8 @@ SPDX-License-Identifier: BSD
           Description
           <a href="#description" class="anchor"></a>
           
+          <a class="srclink" title="go to source location" href="https://github.com/WebKit/WebKit/tree/Source/WebKit/WPEPlatform/wpe/drm/WPEDisplayDRM.cpp#L52">[src]</a>
+          
         </h4>
 
         <pre><code>final class WPEPlatformDRM.DisplayDRM : WPEPlatform.Display
@@ -155,7 +157,14 @@ SPDX-License-Identifier: BSD
 }</pre></code>
 
         <div class="docblock">
-          <p>No description available.</p>
+          <p>A <a href="javascript:void(0)" data-namespace="WPEPlatform" data-link="class.Display.html" class="external"><code>WPEDisplay</code></a> implementation for <span class="caps">DRM</span>/<span class="caps">KMS</span>.</p>
+<p><a href="class.DisplayDRM.html"><code>WPEDisplayDRM</code></a> is the built-in <a href="javascript:void(0)" data-namespace="WPEPlatform" data-link="class.Display.html" class="external"><code>WPEDisplay</code></a>
+implementation that drives the screen directly through <span class="caps">DRM</span>/<span class="caps">KMS</span>, without a
+windowing system. Use <a href="ctor.DisplayDRM.new.html"><code>wpe_display_drm_new()</code></a> to create a new instance and
+<a href="method.DisplayDRM.connect.html"><code>wpe_display_drm_connect()</code></a> to connect to a particular <span class="caps">DRM</span> device by name.
+<a href="method.DisplayDRM.get_device.html"><code>wpe_display_drm_get_device()</code></a> gives access to the underlying <code>gbm_device</code>,
+while <a href="method.DisplayDRM.supports_atomic.html"><code>wpe_display_drm_supports_atomic()</code></a> and
+<a href="method.DisplayDRM.supports_modifiers.html"><code>wpe_display_drm_supports_modifiers()</code></a> report the capabilities of the&nbsp;device.</p>
         </div>
 
         <div class="docblock">
