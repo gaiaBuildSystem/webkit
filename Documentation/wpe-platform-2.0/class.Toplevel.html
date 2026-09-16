@@ -64,7 +64,7 @@ SPDX-License-Identifier: BSD
         <h3><a href="index.html">WPEPlatform</a></h3>
         <p>API Version: 2.0</p>
         
-        <p>Library Version: 2.52.6</p>
+        <p>Library Version: 2.54.0</p>
         
       </div>
       
@@ -215,6 +215,8 @@ SPDX-License-Identifier: BSD
           Description
           <a href="#description" class="anchor"></a>
           
+          <a class="srclink" title="go to source location" href="https://github.com/WebKit/WebKit/tree/Source/WebKit/WPEPlatform/wpe/WPEToplevel.cpp#L47">[src]</a>
+          
         </h4>
 
         <pre><code>class WPEPlatform.Toplevel : GObject.Object
@@ -223,7 +225,16 @@ SPDX-License-Identifier: BSD
 }</pre></code>
 
         <div class="docblock">
-          <p>No description available.</p>
+          <p>A toplevel&nbsp;window.</p>
+<p><a href="class.Toplevel.html"><code>WPEToplevel</code></a> is an abstract class that platform implementations derive to
+represent a native toplevel window (or its equivalent on platforms that do
+not have windows). A <a href="class.Toplevel.html"><code>WPEToplevel</code></a> hosts one or more <a href="class.View.html"><code>WPEView</code></a> instances; the
+maximum is set on construction and returned by <a href="method.Toplevel.get_max_views.html"><code>wpe_toplevel_get_max_views()</code></a>.</p>
+<p>The toplevel owns the window-level state: its title, size, scale, the
+<a href="class.Screen.html"><code>WPEScreen</code></a> it is on, and whether it is fullscreen, maximized or minimized
+(see <a href="flags.ToplevelState.html"><code>WPEToplevelState</code></a>). Platform implementations notify changes to
+this state with functions like <a href="method.Toplevel.resized.html"><code>wpe_toplevel_resized()</code></a> and
+<a href="method.Toplevel.state_changed.html"><code>wpe_toplevel_state_changed()</code></a>.</p>
         </div>
 
         <div class="docblock">
@@ -430,7 +441,7 @@ SPDX-License-Identifier: BSD
         <div class="">
           <h6><a href="method.Toplevel.get_size.html">wpe_toplevel_get_size</a></h6>
           <div class="docblock">
-            <p>Get the <code>vtoplevel</code> size in logical&nbsp;coordinates.</p>
+            <p>Get the <code>toplevel</code> size in logical&nbsp;coordinates.</p>
           </div>
           <div class="docblock">
             <p></p>

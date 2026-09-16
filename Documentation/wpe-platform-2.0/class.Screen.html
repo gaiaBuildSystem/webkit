@@ -64,7 +64,7 @@ SPDX-License-Identifier: BSD
         <h3><a href="index.html">WPEPlatform</a></h3>
         <p>API Version: 2.0</p>
         
-        <p>Library Version: 2.52.6</p>
+        <p>Library Version: 2.54.0</p>
         
       </div>
       
@@ -198,6 +198,8 @@ SPDX-License-Identifier: BSD
           Description
           <a href="#description" class="anchor"></a>
           
+          <a class="srclink" title="go to source location" href="https://github.com/WebKit/WebKit/tree/Source/WebKit/WPEPlatform/wpe/WPEScreen.cpp#L42">[src]</a>
+          
         </h4>
 
         <pre><code>abstract class WPEPlatform.Screen : GObject.Object
@@ -206,7 +208,12 @@ SPDX-License-Identifier: BSD
 }</pre></code>
 
         <div class="docblock">
-          <p>No description available.</p>
+          <p>A monitor connected to a <a href="class.Display.html"><code>WPEDisplay</code></a>.</p>
+<p><a href="class.Screen.html"><code>WPEScreen</code></a> is an abstract class that platform implementations derive to
+represent a monitor. Enumerate the screens of a display with
+<a href="method.Display.get_n_screens.html"><code>wpe_display_get_n_screens()</code></a> and <a href="method.Display.get_screen.html"><code>wpe_display_get_screen()</code></a>.</p>
+<p>A screen exposes its position, size, physical size, scale and refresh rate,
+and provides a <a href="class.ScreenSyncObserver.html"><code>WPEScreenSyncObserver</code></a> to be notified on vertical&nbsp;sync.</p>
         </div>
 
         <div class="docblock">
@@ -313,7 +320,7 @@ SPDX-License-Identifier: BSD
           <h6><a href="method.Screen.get_id.html">wpe_screen_get_id</a></h6>
           <div class="docblock">
             <p>Get the <code>screen</code> identifier.
-The idenifier is a non-zero value to uniquely identify a <code>WPEScreen</code>.</p>
+The identifier is a non-zero value to uniquely identify a <code>WPEScreen</code>.</p>
           </div>
           <div class="docblock">
             <p></p>

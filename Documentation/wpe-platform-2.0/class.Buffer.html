@@ -64,7 +64,7 @@ SPDX-License-Identifier: BSD
         <h3><a href="index.html">WPEPlatform</a></h3>
         <p>API Version: 2.0</p>
         
-        <p>Library Version: 2.52.6</p>
+        <p>Library Version: 2.54.0</p>
         
       </div>
       
@@ -180,6 +180,8 @@ SPDX-License-Identifier: BSD
           Description
           <a href="#description" class="anchor"></a>
           
+          <a class="srclink" title="go to source location" href="https://github.com/WebKit/WebKit/tree/Source/WebKit/WPEPlatform/wpe/WPEBuffer.cpp#L34">[src]</a>
+          
         </h4>
 
         <pre><code>abstract class WPEPlatform.Buffer : GObject.Object
@@ -188,7 +190,16 @@ SPDX-License-Identifier: BSD
 }</pre></code>
 
         <div class="docblock">
-          <p>No description available.</p>
+          <p>A buffer to be rendered on a <a href="class.View.html"><code>WPEView</code></a>.</p>
+<p><a href="class.Buffer.html"><code>WPEBuffer</code></a> is an abstract class that represents a buffer produced by the
+web engine and handed to a <a href="class.View.html"><code>WPEView</code></a> for display through
+<a href="method.View.render_buffer.html"><code>wpe_view_render_buffer()</code></a>. The <span class="caps">WPE</span> platform library provides three
+concrete implementations: <a href="class.BufferDMABuf.html"><code>WPEBufferDMABuf</code></a>, <a href="class.BufferSHM.html"><code>WPEBufferSHM</code></a> and
+<code>WPEBufferAndroid</code>.</p>
+<p><a href="class.Buffer.html"><code>WPEBuffer</code></a> offers helpers to import a buffer&#8217;s contents as an <span class="caps">EGL</span> image
+with <a href="method.Buffer.import_to_egl_image.html"><code>wpe_buffer_import_to_egl_image()</code></a> or as pixels in memory with
+<a href="method.Buffer.import_to_pixels.html"><code>wpe_buffer_import_to_pixels()</code></a>, as well as rendering and release
+fences for use when the display supports explicit&nbsp;sync.</p>
         </div>
 
         <div class="docblock">
@@ -335,7 +346,7 @@ SPDX-License-Identifier: BSD
         <div class="">
           <h6><a href="method.Buffer.get_user_data.html">wpe_buffer_get_user_data</a></h6>
           <div class="docblock">
-            <p>Get user data previously set with&nbsp;wpe_buffer_set_user_data.</p>
+            <p>Get user data previously set with&nbsp;wpe_buffer_set_user_data().</p>
           </div>
           <div class="docblock">
             <p></p>
@@ -355,7 +366,7 @@ SPDX-License-Identifier: BSD
         <div class="">
           <h6><a href="method.Buffer.import_to_egl_image.html">wpe_buffer_import_to_egl_image</a></h6>
           <div class="docblock">
-            <p>Import <code>buffer</code> into a <span class="caps">EGL</span>&nbsp;image.</p>
+            <p>Import <code>buffer</code> into an <span class="caps">EGL</span>&nbsp;image.</p>
           </div>
           <div class="docblock">
             <p></p>
@@ -599,7 +610,7 @@ its value set through g_object_set_property(), g_object_set(), et&nbsp;al.</p>
       <div class="">
         <h6 id="vfunc-import_to_egl_image"><a href="vfunc.Buffer.import_to_egl_image.html">WPEPlatform.BufferClass.import_to_egl_image</a></h6>
         <div class="docblock">
-          <p>Import <code>buffer</code> into a <span class="caps">EGL</span>&nbsp;image.</p>
+          <p>Import <code>buffer</code> into an <span class="caps">EGL</span>&nbsp;image.</p>
         </div>
         <div class="docblock">
           <p></p>

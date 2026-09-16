@@ -64,7 +64,7 @@ SPDX-License-Identifier: BSD
         <h3><a href="index.html">WPEPlatform</a></h3>
         <p>API Version: 2.0</p>
         
-        <p>Library Version: 2.52.6</p>
+        <p>Library Version: 2.54.0</p>
         
       </div>
       
@@ -139,19 +139,19 @@ SPDX-License-Identifier: BSD
         Description
         <a href="#description" class="anchor"></a>
         
-        <a class="srclink" title="go to source location" href="https://github.com/WebKit/WebKit/tree/Source/WebKit/WPEPlatform/wpe/WPEView.cpp#L375">[src]</a>
+        <a class="srclink" title="go to source location" href="https://github.com/WebKit/WebKit/tree/Source/WebKit/WPEPlatform/wpe/WPEView.cpp#L388">[src]</a>
         
       </h4>
 
       <div class="docblock">
         <p>Emitted to notify that the set of graphics buffers used to render
-the view have&nbsp;changed.</p>
+the view has&nbsp;changed.</p>
 <p>When buffers are about to be released, <code>n_buffers</code> will be zero
 and <code>buffers</code> will be <code>NULL</code>.</p>
 <p>Buffers may be reconfigured at any time, but it is guaranteed that
 after buffer configuration and before buffers get released, buffers
 used for rendered content will be among those from the <code>buffers</code> array.</p>
-<p>Platform implementations may use this to inspect the <code>buffers</code> and
+<p>Platform implementations may use this to inspect the <code>buffers</code>
 prior to their&nbsp;usage.</p>
 <p>See also <a href="method.View.buffers_changed.html"><code>wpe_view_buffers_changed()</code></a>.</p>
       </div>

@@ -64,7 +64,7 @@ SPDX-License-Identifier: BSD
         <h3><a href="index.html">WPEPlatform</a></h3>
         <p>API Version: 2.0</p>
         
-        <p>Library Version: 2.52.6</p>
+        <p>Library Version: 2.54.0</p>
         
       </div>
       
@@ -151,6 +151,8 @@ SPDX-License-Identifier: BSD
           Description
           <a href="#description" class="anchor"></a>
           
+          <a class="srclink" title="go to source location" href="https://github.com/WebKit/WebKit/tree/Source/WebKit/WPEPlatform/wpe/WPEBufferDMABuf.cpp#L45">[src]</a>
+          
         </h4>
 
         <pre><code>final class WPEPlatform.BufferDMABuf : WPEPlatform.Buffer
@@ -159,7 +161,11 @@ SPDX-License-Identifier: BSD
 }</pre></code>
 
         <div class="docblock">
-          <p>No description available.</p>
+          <p>A <a href="class.Buffer.html"><code>WPEBuffer</code></a> backed by a <span class="caps">DMA</span>-<span class="caps">BUF</span>.</p>
+<p><a href="class.BufferDMABuf.html"><code>WPEBufferDMABuf</code></a> is a <a href="class.Buffer.html"><code>WPEBuffer</code></a> that wraps one or more <span class="caps">DMA</span>-<span class="caps">BUF</span> file
+descriptors, identified by a <span class="caps">DRM</span> format (FourCC) and a modifier. This is the
+buffer type used for hardware-accelerated rendering and, where supported,
+direct&nbsp;scanout.</p>
         </div>
 
         <div class="docblock">
@@ -325,7 +331,7 @@ The buffer will take the ownership of the <code>fds</code>.</p>
         <div class="">
           <h6><a href="method.BufferDMABuf.get_n_planes.html">wpe_buffer_dma_buf_get_n_planes</a></h6>
           <div class="docblock">
-            <p>Get the numbers of planes of <code>buffer</code>.</p>
+            <p>Get the number of planes of <code>buffer</code>.</p>
           </div>
           <div class="docblock">
             <p></p>
@@ -388,7 +394,7 @@ The buffer will take the ownership of the <code>fds</code>.</p>
             </div>
             
             <h6><a href="method.Buffer.get_user_data.html">wpe_buffer_get_user_data</a></h6><div class="docblock">
-              <p>Get user data previously set with&nbsp;wpe_buffer_set_user_data.</p>
+              <p>Get user data previously set with&nbsp;wpe_buffer_set_user_data().</p>
             </div>
             <div class="docblock">
               <p></p>
@@ -402,7 +408,7 @@ The buffer will take the ownership of the <code>fds</code>.</p>
             </div>
             
             <h6><a href="method.Buffer.import_to_egl_image.html">wpe_buffer_import_to_egl_image</a></h6><div class="docblock">
-              <p>Import <code>buffer</code> into a <span class="caps">EGL</span>&nbsp;image.</p>
+              <p>Import <code>buffer</code> into an <span class="caps">EGL</span>&nbsp;image.</p>
             </div>
             <div class="docblock">
               <p></p>

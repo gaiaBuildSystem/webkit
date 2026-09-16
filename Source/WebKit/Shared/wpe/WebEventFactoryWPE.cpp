@@ -170,6 +170,8 @@ WebMouseEvent WebEventFactory::createWebMouseEvent(WPEEvent* event)
         0 /* deltaZ */,
         clickCount,
         0 /* force */,
+        WebEventInputSource::UserDriven,
+        WebCore::PlatformMouseEvent::CanInitiateDrag::Yes,
         syntheticClickType);
 }
 

@@ -64,7 +64,7 @@ SPDX-License-Identifier: BSD
         <h3><a href="index.html">WPEPlatform</a></h3>
         <p>API Version: 2.0</p>
         
-        <p>Library Version: 2.52.6</p>
+        <p>Library Version: 2.54.0</p>
         
       </div>
       
@@ -158,6 +158,8 @@ SPDX-License-Identifier: BSD
           Description
           <a href="#description" class="anchor"></a>
           
+          <a class="srclink" title="go to source location" href="https://github.com/WebKit/WebKit/tree/Source/WebKit/WPEPlatform/wpe/WPEBufferSHM.cpp#L33">[src]</a>
+          
         </h4>
 
         <pre><code>final class WPEPlatform.BufferSHM : WPEPlatform.Buffer
@@ -166,7 +168,10 @@ SPDX-License-Identifier: BSD
 }</pre></code>
 
         <div class="docblock">
-          <p>No description available.</p>
+          <p>A <a href="class.Buffer.html"><code>WPEBuffer</code></a> backed by shared&nbsp;memory.</p>
+<p><a href="class.BufferSHM.html"><code>WPEBufferSHM</code></a> is a <a href="class.Buffer.html"><code>WPEBuffer</code></a> that wraps a block of shared memory holding
+the pixel data, used for software rendering. The only supported pixel format
+is <code>WPE_PIXEL_FORMAT_ARGB8888</code>.</p>
         </div>
 
         <div class="docblock">
@@ -276,7 +281,7 @@ SPDX-License-Identifier: BSD
         <div class="">
           <h6><a href="ctor.BufferSHM.new.html">wpe_buffer_shm_new</a></h6>
           <div class="docblock">
-            <p>Crerate a new <code>WPEBufferSHM</code> for the given&nbsp;parameters.</p>
+            <p>Create a new <code>WPEBufferSHM</code> for the given&nbsp;parameters.</p>
           </div>
           <div class="docblock">
             <p></p>
@@ -364,7 +369,7 @@ SPDX-License-Identifier: BSD
             </div>
             
             <h6><a href="method.Buffer.get_user_data.html">wpe_buffer_get_user_data</a></h6><div class="docblock">
-              <p>Get user data previously set with&nbsp;wpe_buffer_set_user_data.</p>
+              <p>Get user data previously set with&nbsp;wpe_buffer_set_user_data().</p>
             </div>
             <div class="docblock">
               <p></p>
@@ -378,7 +383,7 @@ SPDX-License-Identifier: BSD
             </div>
             
             <h6><a href="method.Buffer.import_to_egl_image.html">wpe_buffer_import_to_egl_image</a></h6><div class="docblock">
-              <p>Import <code>buffer</code> into a <span class="caps">EGL</span>&nbsp;image.</p>
+              <p>Import <code>buffer</code> into an <span class="caps">EGL</span>&nbsp;image.</p>
             </div>
             <div class="docblock">
               <p></p>

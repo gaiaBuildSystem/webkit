@@ -64,7 +64,7 @@ SPDX-License-Identifier: BSD
         <h3><a href="index.html">WPEPlatform</a></h3>
         <p>API Version: 2.0</p>
         
-        <p>Library Version: 2.52.6</p>
+        <p>Library Version: 2.54.0</p>
         
       </div>
       
@@ -147,7 +147,7 @@ SPDX-License-Identifier: BSD
 
     <div class="meta info">
       <table>
-        <tr><td><em>Version</em></td><td>2.52.6</td></tr>
+        <tr><td><em>Version</em></td><td>2.54.0</td></tr>
         <tr><td><em>Authors</em></td><td>Igalia S.L.</td></tr>
         <tr><td><em>License</em></td><td>BSD</td></tr>
         <tr><td><em>Website</em></td><td><a href="https://wpewebkit.org" class="external">https://wpewebkit.org</a></td></tr>
@@ -253,9 +253,17 @@ SPDX-License-Identifier: BSD
       <div class="docblock">
         <ul>
         
+          <li><a href="overview.html">Overview</a></li>
+        
+          <li><a href="compiling.html">Compiling against WPEPlatform</a></li>
+        
           <li><a href="tutorial-browser.html">How to Use WPE Platform to Create a WPE WebKit Browser</a></li>
         
-          <li><a href="tutorial-platform.html">How to Use WPE Platform to extend the Platform Support</a></li>
+          <li><a href="tutorial-platform.html">Writing a WPE platform implementation</a></li>
+        
+          <li><a href="migrating-from-libwpe.html">Migrating from libwpe</a></li>
+        
+          <li><a href="migration-mapping.html">Migration mapping table</a></li>
         
           <li><a href="classes_hierarchy.html">Classes Hierarchy</a></li>
         
@@ -283,7 +291,7 @@ SPDX-License-Identifier: BSD
             <td><a title="Buffer" class="symbol" href="class.Buffer.html">Buffer</a></td>
             
             <td class="docblock-summary">
-            
+            <p>A buffer to be rendered on a <code>WPEView</code>.</p>
             <p></p>
             </td>
             
@@ -293,7 +301,7 @@ SPDX-License-Identifier: BSD
             <td><a title="BufferDMABuf" class="symbol" href="class.BufferDMABuf.html">BufferDMABuf</a></td>
             
             <td class="docblock-summary">
-            
+            <p>A <code>WPEBuffer</code> backed by a <span class="caps">DMA</span>-<span class="caps">BUF</span>.</p>
             <p></p>
             </td>
             
@@ -313,7 +321,7 @@ SPDX-License-Identifier: BSD
             <td><a title="BufferSHM" class="symbol" href="class.BufferSHM.html">BufferSHM</a></td>
             
             <td class="docblock-summary">
-            
+            <p>A <code>WPEBuffer</code> backed by shared&nbsp;memory.</p>
             <p></p>
             </td>
             
@@ -323,7 +331,7 @@ SPDX-License-Identifier: BSD
             <td><a title="Clipboard" class="symbol" href="class.Clipboard.html">Clipboard</a></td>
             
             <td class="docblock-summary">
-            
+            <p>A clipboard for copy and&nbsp;paste.</p>
             <p></p>
             </td>
             
@@ -333,7 +341,7 @@ SPDX-License-Identifier: BSD
             <td><a title="Display" class="symbol" href="class.Display.html">Display</a></td>
             
             <td class="docblock-summary">
-            
+            <p>A connection to a native&nbsp;display.</p>
             <p></p>
             </td>
             
@@ -343,7 +351,7 @@ SPDX-License-Identifier: BSD
             <td><a title="Gamepad" class="symbol" href="class.Gamepad.html">Gamepad</a></td>
             
             <td class="docblock-summary">
-            
+            <p>A gamepad&nbsp;device.</p>
             <p></p>
             </td>
             
@@ -353,7 +361,7 @@ SPDX-License-Identifier: BSD
             <td><a title="GamepadManager" class="symbol" href="class.GamepadManager.html">GamepadManager</a></td>
             
             <td class="docblock-summary">
-            
+            <p>Tracks the available&nbsp;gamepads.</p>
             <p></p>
             </td>
             
@@ -373,7 +381,7 @@ SPDX-License-Identifier: BSD
             <td><a title="Keymap" class="symbol" href="class.Keymap.html">Keymap</a></td>
             
             <td class="docblock-summary">
-            
+            <p>A keyboard&nbsp;mapping.</p>
             <p></p>
             </td>
             
@@ -383,7 +391,7 @@ SPDX-License-Identifier: BSD
             <td><a title="KeymapXKB" class="symbol" href="class.KeymapXKB.html">KeymapXKB</a></td>
             
             <td class="docblock-summary">
-            
+            <p>A <code>WPEKeymap</code> implementation based on <span class="caps">XKB</span>.</p>
             <p></p>
             </td>
             
@@ -393,7 +401,7 @@ SPDX-License-Identifier: BSD
             <td><a title="Screen" class="symbol" href="class.Screen.html">Screen</a></td>
             
             <td class="docblock-summary">
-            
+            <p>A monitor connected to a <code>WPEDisplay</code>.</p>
             <p></p>
             </td>
             
@@ -423,7 +431,7 @@ SPDX-License-Identifier: BSD
             <td><a title="Toplevel" class="symbol" href="class.Toplevel.html">Toplevel</a></td>
             
             <td class="docblock-summary">
-            
+            <p>A toplevel&nbsp;window.</p>
             <p></p>
             </td>
             
@@ -433,7 +441,7 @@ SPDX-License-Identifier: BSD
             <td><a title="View" class="symbol" href="class.View.html">View</a></td>
             
             <td class="docblock-summary">
-            
+            <p>A view that renders the contents of a&nbsp;WebKitWebView.</p>
             <p></p>
             </td>
             
@@ -519,7 +527,7 @@ SPDX-License-Identifier: BSD
             <td><a title="Color" class="symbol" href="struct.Color.html">Color</a></td>
             
             <td class="docblock-summary">
-            <p>Boxed type representing a <span class="caps">RGBA</span>&nbsp;color.</p>
+            <p>Boxed type representing an <span class="caps">RGBA</span>&nbsp;color.</p>
             <p></p>
             </td>
             
@@ -549,7 +557,7 @@ SPDX-License-Identifier: BSD
             <td><a title="InputMethodUnderline" class="symbol" href="struct.InputMethodUnderline.html">InputMethodUnderline</a></td>
             
             <td class="docblock-summary">
-            <p>Range of text in an preedit string to be shown&nbsp;underlined.</p>
+            <p>Range of text in a preedit string to be shown&nbsp;underlined.</p>
             <p></p>
             </td>
             
@@ -559,7 +567,7 @@ SPDX-License-Identifier: BSD
             <td><a title="KeymapEntry" class="symbol" href="struct.KeymapEntry.html">KeymapEntry</a></td>
             
             <td class="docblock-summary">
-            <p>A WPEKeymapEntry is a map entry retrurned by&nbsp;wpe_keymap_get_entries_for_keyval().</p>
+            <p>A WPEKeymapEntry is a map entry returned by&nbsp;wpe_keymap_get_entries_for_keyval().</p>
             <p></p>
             </td>
             
@@ -599,7 +607,7 @@ SPDX-License-Identifier: BSD
             <td><a title="BufferFormatUsage" class="symbol" href="enum.BufferFormatUsage.html">BufferFormatUsage</a></td>
             
             <td class="docblock-summary">
-            <p>Enum values to indicate the best usage of a <code>WPEBufferFormat</code>.</p>
+            <p>Enum values to indicate the best usage of a buffer&nbsp;format.</p>
             <p></p>
             </td>
             
@@ -619,7 +627,7 @@ SPDX-License-Identifier: BSD
             <td><a title="GamepadAxis" class="symbol" href="enum.GamepadAxis.html">GamepadAxis</a></td>
             
             <td class="docblock-summary">
-            <p>Available axis in a <code>WPEGamepad</code>.</p>
+            <p>Available axes in a <code>WPEGamepad</code>, following the <span class="caps">W3C</span> standard gamepad&nbsp;mapping.</p>
             <p></p>
             </td>
             
@@ -629,7 +637,7 @@ SPDX-License-Identifier: BSD
             <td><a title="GamepadButton" class="symbol" href="enum.GamepadButton.html">GamepadButton</a></td>
             
             <td class="docblock-summary">
-            <p>Available buttons in a <code>WPEGamepad</code>.</p>
+            <p>Available buttons in a <code>WPEGamepad</code>, following the <span class="caps">W3C</span> standard gamepad&nbsp;mapping.</p>
             <p></p>
             </td>
             
@@ -679,10 +687,17 @@ SPDX-License-Identifier: BSD
             <td><a title="SettingsHintingStyle" class="symbol" href="enum.SettingsHintingStyle.html">SettingsHintingStyle</a></td>
             
             <td class="docblock-summary">
-            <p><code>WPE_SETTINGS_HINTING_STYLE_NONE</code>
-<code>WPE_SETTINGS_HINTING_STYLE_SLIGHT</code>
-<code>WPE_SETTINGS_HINTING_STYLE_MEDIUM</code>
-<code>WPE_SETTINGS_HINTING_STYLE_FULL</code>.</p>
+            <p>The style of hinting to apply to&nbsp;fonts.</p>
+            <p></p>
+            </td>
+            
+          </tr>
+          
+          <tr class="section-item">
+            <td><a title="SettingsInterfaceContrast" class="symbol" href="enum.SettingsInterfaceContrast.html">SettingsInterfaceContrast</a></td>
+            
+            <td class="docblock-summary">
+            <p>The user&#8217;s preference for high contrast, low contrast, or normal&nbsp;contrast.</p>
             <p></p>
             </td>
             
@@ -23864,8 +23879,8 @@ against at application run&nbsp;time.</p>
             
             <td class="docblock-summary">
             <p>By default, when a <code>WPEView</code> is created, a <code>WPEToplevel</code> is also created and set
-as the toplevel of the newly created view. This setting allows to create
-views wihtout a toplevel set, for applications that want to handle the toplevels
+as the toplevel of the newly created view. This setting allows creating
+views without a toplevel set, for applications that want to handle the toplevels
 themselves, for example to create a multiview&nbsp;toplevel.</p>
             <p></p>
             </td>
@@ -23893,20 +23908,10 @@ themselves, for example to create a multiview&nbsp;toplevel.</p>
           </tr>
           
           <tr class="section-item">
-            <td><a title="SETTING_DISABLE_ANIMATIONS" class="symbol" href="const.SETTING_DISABLE_ANIMATIONS.html">SETTING_DISABLE_ANIMATIONS</a></td>
-            
-            <td class="docblock-summary">
-            <p>Disables animations on&nbsp;websites.</p>
-            <p></p>
-            </td>
-            
-          </tr>
-          
-          <tr class="section-item">
             <td><a title="SETTING_DOUBLE_CLICK_DISTANCE" class="symbol" href="const.SETTING_DOUBLE_CLICK_DISTANCE.html">SETTING_DOUBLE_CLICK_DISTANCE</a></td>
             
             <td class="docblock-summary">
-            <p>The allowed distance travelled in either the x or the y coordinate of a
+            <p>The allowed distance traveled in either the x or the y coordinate of a
 button press event from the previous press to be considered a double&nbsp;click.</p>
             <p></p>
             </td>
@@ -23917,7 +23922,7 @@ button press event from the previous press to be considered a double&nbsp;click.
             <td><a title="SETTING_DOUBLE_CLICK_TIME" class="symbol" href="const.SETTING_DOUBLE_CLICK_TIME.html">SETTING_DOUBLE_CLICK_TIME</a></td>
             
             <td class="docblock-summary">
-            <p>The allowed time elapse since the previous button press event until the current
+            <p>The allowed time elapsed since the previous button press event until the current
 press to be considered a double&nbsp;click.</p>
             <p></p>
             </td>
@@ -23928,7 +23933,7 @@ press to be considered a double&nbsp;click.</p>
             <td><a title="SETTING_DRAG_THRESHOLD" class="symbol" href="const.SETTING_DRAG_THRESHOLD.html">SETTING_DRAG_THRESHOLD</a></td>
             
             <td class="docblock-summary">
-            <p>The number of pixels the cursor travelled to activate a drag&nbsp;gesture.</p>
+            <p>The number of pixels the cursor traveled to activate a drag&nbsp;gesture.</p>
             <p></p>
             </td>
             
@@ -23969,7 +23974,7 @@ press to be considered a double&nbsp;click.</p>
             
             <td class="docblock-summary">
             <p>String representing the font in the format of
-&#8220;name size&#8221;, e.g. &#8220;Deja Vu Sans,&nbsp;16&#8221;.</p>
+&#8220;name size&#8221;, e.g. &#8220;DejaVu Sans&nbsp;16&#8221;.</p>
             <p></p>
             </td>
             
@@ -23980,6 +23985,16 @@ press to be considered a double&nbsp;click.</p>
             
             <td class="docblock-summary">
             <p>Layout of subpixels used for&nbsp;fonts.</p>
+            <p></p>
+            </td>
+            
+          </tr>
+          
+          <tr class="section-item">
+            <td><a title="SETTING_INTERFACE_CONTRAST" class="symbol" href="const.SETTING_INTERFACE_CONTRAST.html">SETTING_INTERFACE_CONTRAST</a></td>
+            
+            <td class="docblock-summary">
+            <p>Whether the user prefers high contrast, low contrast, or normal&nbsp;contrast.</p>
             <p></p>
             </td>
             
@@ -24013,6 +24028,16 @@ listen to a key repeat&nbsp;event.</p>
             <td class="docblock-summary">
             <p>Enables overlay scrollbars. When disabled, scrollbars are always
 visible (classic scrollbar&nbsp;mode).</p>
+            <p></p>
+            </td>
+            
+          </tr>
+          
+          <tr class="section-item">
+            <td><a title="SETTING_REDUCED_MOTION" class="symbol" href="const.SETTING_REDUCED_MOTION.html">SETTING_REDUCED_MOTION</a></td>
+            
+            <td class="docblock-summary">
+            <p>Whether the user prefers reduced&nbsp;animations.</p>
             <p></p>
             </td>
             

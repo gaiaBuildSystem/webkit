@@ -64,7 +64,7 @@ SPDX-License-Identifier: BSD
         <h3><a href="index.html">WPEPlatform</a></h3>
         <p>API Version: 2.0</p>
         
-        <p>Library Version: 2.52.6</p>
+        <p>Library Version: 2.54.0</p>
         
       </div>
       
@@ -232,6 +232,8 @@ SPDX-License-Identifier: BSD
           Description
           <a href="#description" class="anchor"></a>
           
+          <a class="srclink" title="go to source location" href="https://github.com/WebKit/WebKit/tree/Source/WebKit/WPEPlatform/wpe/WPEDisplay.cpp#L57">[src]</a>
+          
         </h4>
 
         <pre><code>abstract class WPEPlatform.Display : GObject.Object
@@ -240,7 +242,19 @@ SPDX-License-Identifier: BSD
 }</pre></code>
 
         <div class="docblock">
-          <p>No description available.</p>
+          <p>A connection to a native&nbsp;display.</p>
+<p><a href="class.Display.html"><code>WPEDisplay</code></a> is an abstract class that platform implementations derive to
+represent a connection to a native display, such as a Wayland or <span class="caps">DRM</span>
+display. It is the root of the <span class="caps">WPE</span> platform <span class="caps">API</span>: a <a href="class.Display.html"><code>WPEDisplay</code></a> creates the
+<a href="class.View.html"><code>WPEView</code></a> and <a href="class.Toplevel.html"><code>WPEToplevel</code></a> instances used to show web content, and gives
+access to the platform&#8217;s keymap, clipboard, screens and preferred buffer&nbsp;formats.</p>
+<p>Use <a href="type_func.Display.get_default.html"><code>wpe_display_get_default()</code></a> to get the default display, which is
+obtained by loading the available platform implementations and connecting
+to the first one that succeeds. A platform implementation may also be
+instantiated directly, in which case <a href="method.Display.connect.html"><code>wpe_display_connect()</code></a> must be
+called before the display is&nbsp;used.</p>
+<p>When a connected <a href="class.Display.html"><code>WPEDisplay</code></a> is passed to a WebKitWebView on construction,
+the web view is rendered using the <span class="caps">WPE</span> platform <span class="caps">API</span>.</p>
         </div>
 
         <div class="docblock">
