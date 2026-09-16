@@ -6,6 +6,7 @@ wpewebkit (2.54.0-1) UNRELEASED; urgency=medium
       WebKitGTK does not build on big-endian machines.
     - Remove build dependency on libwoff-dev. Freetype has built-in WOFF2
       support since 2.10.2 so a separate library is no longer needed.
+    - Add build dependency on libinput-dev and libenchant-2-dev.
   * Refresh all patches and remove fix-ftbfs-sparc64.patch, since
     big-endian is no longer supported.
   * Update copyright information of all files.
