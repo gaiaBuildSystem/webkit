@@ -3,6 +3,7 @@ Section: libs
 Maintainer: Debian WebKit Maintainers <pkg-webkit-maintainers@lists.alioth.debian.org>
 Uploaders: Alberto Garcia <berto@igalia.com>
 Build-Depends: dpkg-dev (>= 1.22.5), debhelper-compat (= 13),
+               architecture-is-little-endian,
                bubblewrap [amd64 arm64 armel armhf i386 ppc64el riscv64 s390x loong64 hppa ppc64 x32],
                xdg-dbus-proxy [amd64 arm64 armel armhf i386 ppc64el riscv64 s390x loong64 hppa ppc64 x32],
                libseccomp-dev [amd64 arm64 armel armhf i386 ppc64el riscv64 s390x loong64 hppa ppc64 x32],
