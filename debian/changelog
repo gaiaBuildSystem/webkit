@@ -1,3 +1,9 @@
+wpewebkit (2.54.0-1) UNRELEASED; urgency=medium
+
+  * New upstream release.
+
+ -- Alberto Garcia <berto@igalia.com>  Wed, 16 Sep 2026 18:36:15 +0200
+
 wpewebkit (2.52.6-1) unstable; urgency=high
 
   * New upstream release.
