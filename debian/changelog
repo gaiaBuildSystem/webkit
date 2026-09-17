@@ -1,4 +1,4 @@
-wpewebkit (2.54.0-1) UNRELEASED; urgency=medium
+wpewebkit (2.54.0-1) unstable; urgency=medium
 
   * New upstream release.
   * debian/control:
@@ -18,7 +18,7 @@ wpewebkit (2.54.0-1) UNRELEASED; urgency=medium
     - Ignore mimalloc files that are installed by default in some
       architectures (e.g. armhf) even though we don't need them.
 
- -- Alberto Garcia <berto@igalia.com>  Wed, 16 Sep 2026 18:36:15 +0200
+ -- Alberto Garcia <berto@igalia.com>  Thu, 17 Sep 2026 13:06:00 +0200
 
 wpewebkit (2.52.6-1) unstable; urgency=high
 
