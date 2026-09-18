@@ -1,4 +1,4 @@
-wpewebkit (2.54.0-2) UNRELEASED; urgency=medium
+wpewebkit (2.54.0-2) unstable; urgency=medium
 
   * fix-ftbfs-loong64.patch:
     - Fix build failure in loong64.
