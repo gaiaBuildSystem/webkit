@@ -1,5 +1,3 @@
 fix-ftbfs-riscv64.patch
 fix-ftbfs-x32.patch
 no-must-tail.patch
-fix-ftbfs-hurd.patch
-fix-ftbfs-loong64.patch
