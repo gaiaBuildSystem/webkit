@@ -62,6 +62,8 @@ class CoordinatedPlatformLayerBuffer;
 class FilterOperations;
 class SkiaBackingStore;
 
+enum class FilterSurfaceAlignment : bool { LocalCoordinates, DevicePixels };
+
 class SkiaCompositingLayer final : public RefCountedAndCanMakeWeakPtr<SkiaCompositingLayer> {
     WTF_MAKE_TZONE_ALLOCATED(SkiaCompositingLayer);
 public:
@@ -199,7 +201,6 @@ private:
         const SkiaDamageRegion* damageRegionOrNull() const { return compositingDamageRegion ? &*compositingDamageRegion : nullptr; }
         float opacity { 1 };
         std::optional<SkBlendMode> blendMode;
-        IntSize offset;
         sk_sp<SkColorFilter> colorFilter;
         TransformationMatrix accumulatedReplicaTransform;
         RefPtr<SkiaCompositingLayer> paintingBackdropForLayer;
@@ -210,6 +211,25 @@ private:
     struct Filter {
         sk_sp<SkImageFilter> filter;
         IntOutsets outsets;
+    };
+
+    enum class IncludesReplica : bool { No, Yes };
+    enum class IncludesFilterOutsets : bool { No, Yes };
+
+    struct AnimationsState {
+        std::optional<TransformationMatrix> transform;
+        std::optional<TransformationMatrix> futureTransform;
+        std::optional<float> opacity;
+        std::optional<Filter> filter;
+        std::optional<FilterOperations> filterOperations;
+        bool isRunning { false };
+    };
+
+    struct DebugBorder {
+        Color color;
+        float width { 0 };
+
+        friend bool operator==(const DebugBorder&, const DebugBorder&) = default;
     };
     using PaintFunction = Function<void(SkCanvas&, PaintContext&)>;
 
@@ -230,24 +250,24 @@ private:
     void addGroupDamage(SkCanvas&, PaintContext&, const Vector<IntRect, 1>& overlapRects);
     static void resolveBackdropDamage(const Vector<FloatRect>& backdropRectsInFrame, Damage&);
 #endif
+    bool stopPaintingIntoBackdropIfNeeded(PaintContext&);
     void paintSelfAndChildren(SkCanvas&, PaintContext&);
     void paintWithIntermediateSurface(SkCanvas&, PaintContext&, const IntRect&, SkPaint*, PaintFunction&&);
+    void paintWithFilter(SkCanvas&, PaintContext&, const TransformationMatrix& layerTransform, const TransformationMatrix& inverseLayerTransform, const FloatRect& localBounds, const SkPaint&, FilterSurfaceAlignment, PaintFunction&&);
+    FloatSize filterSurfaceScale(const PaintContext&) const;
     void paintWith3DRenderingContext(SkCanvas&, PaintContext&);
     void paintBackdrop(SkCanvas&, PaintContext&);
     Vector<IntRect, 1> computeConsolidatedOverlapRegionRects(const SkCanvas&, const PaintContext&, ComputeOverlapRegionMode);
     TransformationMatrix replicaTransform() const;
     TransformationMatrix combinedTransform(const PaintContext&) const;
-    IntRect clipBounds(const SkCanvas&, const PaintContext&) const;
     sk_sp<SkImage> maskImage();
-    FloatPolygon3D geometryFor3DRenderingContext() const;
+    Polygon4D geometryFor3DRenderingContext() const;
     FloatRect transformedFlattenedBounds() const;
     void collect3DRenderingContextLayers(Vector<SkiaCompositingLayer3DRenderingContext::Layer>&);
     void recursiveCleanUpAfterPaint();
 
     void clipRect(SkCanvas&, const FloatRoundedRect&, const TransformationMatrix& = { });
-
-    enum class IncludesReplica : bool { No, Yes };
-    void computeOverlapRegions(ComputeOverlapRegionData&, const TransformationMatrix& accumulatedReplicaTransform, IncludesReplica = IncludesReplica::Yes);
+    void computeOverlapRegions(ComputeOverlapRegionData&, const TransformationMatrix& accumulatedReplicaTransform, IncludesReplica = IncludesReplica::Yes, IncludesFilterOutsets = IncludesFilterOutsets::Yes);
 
     void damageWholeLayer()
     {
@@ -272,16 +292,10 @@ private:
 #if ENABLE(DAMAGE_TRACKING)
     bool damagePropagationEnabled() const { return m_damagePropagationEnabled; }
     bool hasLayerDamage() const { return m_layerDamage && !m_layerDamage->isEmpty(); }
+    bool hasGroupPropertyDamage() const;
+    bool hasDamageInSubtree() const;
     void trackLayerRect(PaintContext&, const FloatRect& layerRectInFrame);
 #endif
-
-    struct AnimationsState {
-        std::optional<TransformationMatrix> transform;
-        std::optional<TransformationMatrix> futureTransform;
-        std::optional<float> opacity;
-        std::optional<Filter> filter;
-        bool isRunning { false };
-    };
     std::optional<AnimationsState> syncAnimations(MonotonicTime);
 
     const TransformationMatrix& localTransform() const;
@@ -289,13 +303,7 @@ private:
     float opacity() const;
     float opacityForAnimationsState(const AnimationsState*) const;
     const std::optional<Filter> filter() const;
-
-    struct DebugBorder {
-        Color color;
-        float width { 0 };
-
-        friend bool operator==(const DebugBorder&, const DebugBorder&) = default;
-    };
+    IntOutsets unclippedFilterOutsets() const;
 
     Vector<Ref<SkiaCompositingLayer>> m_children;
     WeakPtr<SkiaCompositingLayer> m_parent;
