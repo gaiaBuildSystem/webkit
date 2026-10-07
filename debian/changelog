@@ -1,3 +1,9 @@
+wpewebkit (2.54.1-1) UNRELEASED; urgency=medium
+
+  * New upstream release.
+
+ -- Alberto Garcia <berto@igalia.com>  Wed, 07 Oct 2026 18:44:43 +0200
+
 wpewebkit (2.54.0-2) unstable; urgency=medium
 
   * fix-ftbfs-loong64.patch:
