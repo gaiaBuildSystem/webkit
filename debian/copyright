@@ -1805,7 +1805,7 @@ Files: Source/JavaScriptCore/API/JSAPIValueWrapper.cpp
        Source/WTF/wtf/glib/SocketConnection.h
        Source/WTF/wtf/glib/SysprofAnnotator.h
        Source/WTF/wtf/glib/WTFGType.h
-       Source/WTF/wtf/linux/RealTimeThreads.h
+       Source/WTF/wtf/linux/HighPriorityThreads.h
        Source/WTF/wtf/text/ASCIIFastPath.h
        Source/WTF/wtf/text/AtomString.cpp
        Source/WTF/wtf/text/AtomString.h
