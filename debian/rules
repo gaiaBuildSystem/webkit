@@ -47,10 +47,12 @@ ifeq ($(DEB_BUILD_ARCH_BITS),32)
 	LDFLAGS += -Wl,--no-keep-memory
 endif
 
-# Additional flags to reduce memory usage on some 32-bit
-# architectures (#1125347).
+# Additional flags to reduce memory usage (#1125347) and try to avoid
+# some compiler crashes.
 ifneq (,$(filter $(DEB_HOST_ARCH),sh4))
 	CPPFLAGS += -no-integrated-cpp
+	CFLAGS := $(CFLAGS:-O2=-O1)
+	CXXFLAGS := $(CXXFLAGS:-O1=-O1)
 endif
 
 # Try to reduce memory usage even more. This significantly increases
