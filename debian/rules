@@ -20,7 +20,7 @@ DH_GENCONTROL_ARGS =
 
 # Skia strongly recommends using clang
 # https://skia.org/docs/user/build/#supported-and-preferred-compilers
-ifneq (,$(filter $(DEB_HOST_ARCH),amd64 arm64 armel i386 ppc64el riscv64 s390x))
+ifneq (,$(filter $(DEB_HOST_ARCH),amd64 arm64 armel i386 riscv64))
 	EXTRA_CMAKE_ARGUMENTS += \
 	   -DCMAKE_C_COMPILER=clang \
 	   -DCMAKE_CXX_COMPILER=clang++
@@ -49,13 +49,13 @@ endif
 
 # Additional flags to reduce memory usage on some 32-bit
 # architectures (#1125347).
-ifneq (,$(filter $(DEB_HOST_ARCH),hppa m68k powerpc sh4))
+ifneq (,$(filter $(DEB_HOST_ARCH),sh4))
 	CPPFLAGS += -no-integrated-cpp
 endif
 
 # Try to reduce memory usage even more. This significantly increases
 # the build time, so use only when strictly needed.
-ifneq (,$(filter $(DEB_HOST_ARCH),armhf powerpc x32))
+ifneq (,$(filter $(DEB_HOST_ARCH),armhf x32))
 	CPPFLAGS += --param ggc-min-expand=10
 endif
 
