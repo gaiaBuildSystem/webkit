@@ -2,7 +2,7 @@ wpewebkit (2.54.2-1) UNRELEASED; urgency=medium
 
   * New upstream release.
   * Remove rules and references to a bunch of unsupported architectures
-    (powerpc, ppc64, ppc64el, s390x, hppa, m68k).
+    (powerpc, ppc64, s390x, hppa, m68k).
   * debian/rules:
     - Use -O1 on sh4 to try to work around a gcc bug.
 
