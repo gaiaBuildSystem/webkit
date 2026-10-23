@@ -131,6 +131,7 @@ Copyright: 1999 Antti Koivisto <koivisto@kde.org>
            2017 Endless Mobile Inc
            2017 Oleksandr Skachkov <gskackhov@gmail.com>
            2018 Google LLC
+           2018 Haiku Inc
            2018 Yusuke Suzuki <yusukesuzuki@slowstart.org>
            2018 mce sys Ltd
            2018, 2025 Haiku, inc
@@ -168,6 +169,7 @@ Copyright: 1999 Antti Koivisto <koivisto@kde.org>
            2025 Microsoft Corporation
            2025 Sam Weinig
            2025 Shopify Inc
+           2026 Albert Peschar
            2026 Anthropic PBC
            2026 Suraj Thanugundla <contact@surajt.com>
            2026 saku
@@ -792,6 +794,11 @@ License: BSD-3-clause-canon
 Files: Source/WebCore/html/HTMLUnknownElement.h
 Copyright: 2011 Code Aurora Forum
 License: BSD-3-clause-code-aurora
+
+Files: Source/ThirdParty/ANGLE/WebKit/dawn/webgpu.h
+       Source/ThirdParty/ANGLE/WebKit/webgpu/webgpu.h
+Copyright: 2022 The Dawn & Tint Authors
+License: BSD-3-clause-copyright-holder
 
 Files: Source/WebGPU/WebGPU/WebGPU.h
 Copyright: 2019 WebGPU native developers
@@ -1432,7 +1439,8 @@ License: BSD-3-clause-jochen-kalmbach
 Files: Source/JavaScriptCore/inspector/InspectorTarget.cpp
        Source/WebKit/NetworkProcess/NetworkDataTaskDataURL.cpp
        Source/WebKit/NetworkProcess/NetworkDataTaskDataURL.h
-Copyright: 2019, 2023 Microsoft Corporation
+       Tools/TestWebKitAPI/Tests/WebCore/glib/BitmapTexturePool.cpp
+Copyright: 2019, 2023, 2026 Microsoft Corporation
 License: BSD-3-clause-microsoft
 
 Files: Source/WebCore/css/CSSSupportsRule.cpp
@@ -1469,7 +1477,6 @@ Files: Source/JavaScriptCore/Scripts/jsmin.py
        Source/ThirdParty/ANGLE/src/libANGLE/renderer/vulkan/shaders/src/third_party/etc_decoder/etc_decoder.h
        Source/ThirdParty/ANGLE/src/third_party/volk/*
        Source/ThirdParty/ANGLE/third_party/renderdoc/src/renderdoc_app.h
-       Source/ThirdParty/pdfjs/web/wasm/LICENSE_QCMS
        Source/WTF/wtf/simde/arm/*
        Source/WTF/wtf/simde/wasm/simd128.h
        Source/WebCore/xml/XSLTExtensions.cpp
