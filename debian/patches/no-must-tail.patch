@@ -16,7 +16,7 @@ Index: webkitgtk/Source/ThirdParty/skia/modules/skcms/src/skcms_internals.h
              #define SKCMS_HAS_MUSTTAIL 1
          #endif
 -    #elif defined(__GNUC__) && !defined(SKCMS_HAS_MUSTTAIL)
-+    #elif defined(__GNUC__) && !defined(SKCMS_HAS_MUSTTAIL) && !defined(__alpha__) && && !defined(__sh__)
++    #elif defined(__GNUC__) && !defined(SKCMS_HAS_MUSTTAIL) && !defined(__alpha__) && !defined(__sh__)
          // GCC on RISCV, MIPS, PowerPC, LoongArch, and Windows (MinGW)
          // does not support our tail call functions
          // (https://gcc.gnu.org/bugzilla/show_bug.cgi?id=121784).
