@@ -5,6 +5,7 @@ wpewebkit (2.54.2-1) UNRELEASED; urgency=medium
     (powerpc, ppc64, s390x, hppa, m68k).
   * debian/rules:
     - Use -O1 on sh4 to try to work around a gcc bug.
+    - Set the explicit list of architectures that use bubblewrap.
 
  -- Alberto Garcia <berto@igalia.com>  Thu, 15 Oct 2026 13:05:23 +0200
 
