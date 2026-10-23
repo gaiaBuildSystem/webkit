@@ -183,6 +183,9 @@ static std::optional<InputMethodState> inputMethodStateForElement(Element* eleme
     if (!element || !element->shouldUseInputMethod())
         return std::nullopt;
 
+    if (auto* textControl = dynamicDowncast<HTMLTextFormControlElement>(*element); textControl && textControl->isReadOnly())
+        return std::nullopt;
+
     InputMethodState state;
     if (is<HTMLInputElement>(*element)) {
         auto& inputElement = downcast<HTMLInputElement>(*element);
@@ -221,6 +224,14 @@ void WebPage::setInputMethodState(Element* element)
 
     m_inputMethodState = state;
     send(Messages::WebPageProxy::SetInputMethodState(state));
+}
+
+void WebPage::focusedElementDidChangeReadOnly(Element& element)
+{
+    if (m_focusedElement != &element)
+        return;
+
+    setInputMethodState(&element);
 }
 
 String WebPage::platformUserAgent(const URL& url) const
