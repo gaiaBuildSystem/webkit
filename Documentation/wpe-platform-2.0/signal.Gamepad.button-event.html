@@ -101,7 +101,7 @@ SPDX-License-Identifier: BSD
         <h3><a href="index.html">WPEPlatform</a></h3>
         <p>API Version: 2.0</p>
         
-        <p>Library Version: 2.54.2</p>
+        <p>Library Version: 2.54.3</p>
         
       </div>
       
@@ -114,6 +114,8 @@ SPDX-License-Identifier: BSD
 <div class="section">
   <h5>Signals</h5>
   <div class="links">
+  
+    <a class="signal" href="signal.Gamepad.analog-button-event.html">analog-button-event</a>
   
     <a class="signal" href="signal.Gamepad.axis-event.html">axis-event</a>
   
@@ -164,12 +166,14 @@ SPDX-License-Identifier: BSD
         Description
         <a href="#description" class="anchor"></a>
         
-        <a class="srclink" title="go to source location" href="https://github.com/WebKit/WebKit/tree/Source/WebKit/WPEPlatform/wpe/WPEGamepad.cpp#L117">[src]</a>
+        <a class="srclink" title="go to source location" href="https://github.com/WebKit/WebKit/tree/Source/WebKit/WPEPlatform/wpe/WPEGamepad.cpp#L118">[src]</a>
         
       </h4>
 
       <div class="docblock">
-        <p>Emitted when a button is pressed or&nbsp;released.</p>
+        <p>Emitted when a digital button is pressed or released.
+This signal is only emitted for digital buttons, and is not emitted for analog buttons.
+For analog buttons, the <code>WPEGamepad::analog-button-event</code> signal is emitted&nbsp;instead.</p>
       </div>
 
       <div class="docblock">

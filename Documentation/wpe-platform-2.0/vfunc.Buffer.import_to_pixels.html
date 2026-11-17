@@ -101,7 +101,7 @@ SPDX-License-Identifier: BSD
         <h3><a href="index.html">WPEPlatform</a></h3>
         <p>API Version: 2.0</p>
         
-        <p>Library Version: 2.54.2</p>
+        <p>Library Version: 2.54.3</p>
         
       </div>
       
@@ -166,14 +166,15 @@ SPDX-License-Identifier: BSD
         Description
         <a href="#description" class="anchor"></a>
         
-        <a class="srclink" title="go to source location" href="https://github.com/WebKit/WebKit/tree/Source/WebKit/WPEPlatform/wpe/WPEBuffer.cpp#L282">[src]</a>
+        <a class="srclink" title="go to source location" href="https://github.com/WebKit/WebKit/tree/Source/WebKit/WPEPlatform/wpe/WPEBuffer.cpp#L298">[src]</a>
         
       </h4>
 
       <div class="docblock">
-        <p>Import <code>buffer</code> into a pixels buffer. The returned data is owned by the <code>buffer</code> and it&#8217;s
-not a copy, so if you are not going to use it immediately or need to modify the data, you
-should make a&nbsp;copy.</p>
+        <p>Import <code>buffer</code> into a pixels buffer. The rows of the returned data are not padded, so
+each row is the <code>buffer</code> width multiplied by 4 bytes. The returned data is owned by the
+<code>buffer</code> and it might not be a copy, so if you are not going to use it immediately or need
+to modify the data, you should make a&nbsp;copy.</p>
       </div>
 
       <div class="docblock">

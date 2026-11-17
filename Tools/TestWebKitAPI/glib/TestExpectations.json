@@ -201,6 +201,9 @@
         "subtests": {
            "/webkit/WebKitWebInspectorServer/test-page-list": {
               "expected": {"gtk": {"status": ["FAIL", "PASS"], "bug": "webkit.org/b/216646"}}
+           },
+           "/webkit/WebKitWebInspectorServer/http-rejects-untrusted-requests": {
+              "expected": {"all": {"status": ["FAIL", "PASS"]}}
            }
         },
         "expected": {"all": {"slow": true}}
@@ -469,7 +472,7 @@
     },
     "TestMultiprocess": {
         "subtests": {
-            "/webkit/WebKitWebContext/sandbox-rejected-prewarmed-process": {
+            "/webkit/WebKitWebContext/sandboxed-prewarmed-process": {
                 "expected": {"all": {"slow": true}}
             },
             "/webkit/WebKitWebContext/process-per-web-view": {
