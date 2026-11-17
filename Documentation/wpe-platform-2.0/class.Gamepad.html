@@ -101,7 +101,7 @@ SPDX-License-Identifier: BSD
         <h3><a href="index.html">WPEPlatform</a></h3>
         <p>API Version: 2.0</p>
         
-        <p>Library Version: 2.54.2</p>
+        <p>Library Version: 2.54.3</p>
         
       </div>
       
@@ -123,6 +123,8 @@ SPDX-License-Identifier: BSD
 <div class="section">
   <h5>Instance methods</h5>
   <div class="links">
+  
+    <a class="method" href="method.Gamepad.analog_button_event.html">analog_button_event</a>
   
     <a class="method" href="method.Gamepad.axis_event.html">axis_event</a>
   
@@ -159,6 +161,8 @@ SPDX-License-Identifier: BSD
 <div class="section">
   <h5>Signals</h5>
   <div class="links">
+  
+    <a class="signal" href="signal.Gamepad.analog-button-event.html">analog-button-event</a>
   
     <a class="signal" href="signal.Gamepad.axis-event.html">axis-event</a>
   
@@ -325,6 +329,16 @@ signals, and may support force feedback through <a href="method.Gamepad.rumble.h
       <div class="docblock">
       
         <div class="">
+          <h6><a href="method.Gamepad.analog_button_event.html">wpe_gamepad_analog_button_event</a></h6>
+          <div class="docblock">
+            <p>Emit the signal <code>WPEGamepad::analog-button-event</code>.</p>
+          </div>
+          <div class="docblock">
+            <p><span class="emblem available-next" title="This method will be available in the next stable release">unstable</span>&nbsp;<span class="emblem available">since: 2.56</span></p>
+          </div>
+        </div>
+      
+        <div class="">
           <h6><a href="method.Gamepad.axis_event.html">wpe_gamepad_axis_event</a></h6>
           <div class="docblock">
             <p>Emit the signal <code>WPEGamepad::axis-event</code>.</p>
@@ -463,6 +477,19 @@ is&nbsp;called.</p>
       <div class="docblock">
       
         <div class="">
+          <h6><a href="signal.Gamepad.analog-button-event.html">WPEPlatform.Gamepad::analog-button-event</a></h6>
+          <div class="docblock">
+            <p>Emitted when an analog button value changes.
+This signal is only emitted for analog buttons, and is not emitted for digital buttons.
+The value of <code>button</code> is normalized to the range 0.0-1.0, where 0.0 is not pressed and 1.0 is fully pressed.
+For digital buttons, the <code>WPEGamepad::button-event</code> signal is emitted&nbsp;instead.</p>
+          </div>
+          <div class="docblock">
+            <p><span class="emblem available-next" title="This signal will be available in the next stable release">unstable</span>&nbsp;<span class="emblem available">since: 2.56</span></p>
+          </div>
+        </div>
+      
+        <div class="">
           <h6><a href="signal.Gamepad.axis-event.html">WPEPlatform.Gamepad::axis-event</a></h6>
           <div class="docblock">
             <p>Emitted when value of <code>axis</code> changes.</p>
@@ -475,7 +502,9 @@ is&nbsp;called.</p>
         <div class="">
           <h6><a href="signal.Gamepad.button-event.html">WPEPlatform.Gamepad::button-event</a></h6>
           <div class="docblock">
-            <p>Emitted when a button is pressed or&nbsp;released.</p>
+            <p>Emitted when a digital button is pressed or released.
+This signal is only emitted for digital buttons, and is not emitted for analog buttons.
+For analog buttons, the <code>WPEGamepad::analog-button-event</code> signal is emitted&nbsp;instead.</p>
           </div>
           <div class="docblock">
             <p></p>
