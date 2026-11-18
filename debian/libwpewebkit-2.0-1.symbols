@@ -1165,6 +1165,7 @@ libWPEWebKit-2.0.so.1 libwpewebkit-2.0-1 #MINVER#
  wpe_event_touch_new@Base 2.54.0
  wpe_event_type_get_type@Base 2.54.0
  wpe_event_unref@Base 2.54.0
+ wpe_gamepad_analog_button_event@Base 2.54.3
  wpe_gamepad_axis_event@Base 2.54.0
  wpe_gamepad_axis_get_type@Base 2.54.0
  wpe_gamepad_button_event@Base 2.54.0
