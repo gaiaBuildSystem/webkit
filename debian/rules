@@ -30,8 +30,8 @@ endif
 # https://bugs.webkit.org/show_bug.cgi?id=290167
 ifneq (,$(filter $(DEB_HOST_ARCH),armhf))
 	EXTRA_CMAKE_ARGUMENTS += \
-	   -DCMAKE_C_COMPILER=clang-22 \
-	   -DCMAKE_CXX_COMPILER=clang++-22
+	   -DCMAKE_C_COMPILER=clang-23 \
+	   -DCMAKE_CXX_COMPILER=clang++-23
 endif
 
 # The WebKit build scripts look at the CPU to detect the architecture.
