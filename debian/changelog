@@ -1,10 +1,10 @@
-wpewebkit (2.54.4-1) UNRELEASED; urgency=medium
+wpewebkit (2.54.4-1) unstable; urgency=medium
 
   * New upstream release.
   * Use the default clang (23) instead of clang-22 on armhf
     (Closes: #1155401).
 
- -- Alberto Garcia <berto@igalia.com>  Thu, 26 Nov 2026 11:04:10 +0100
+ -- Alberto Garcia <berto@igalia.com>  Tue, 01 Dec 2026 15:15:56 +0100
 
 wpewebkit (2.54.3-1) unstable; urgency=medium
 
