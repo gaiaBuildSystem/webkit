@@ -1,5 +1,6 @@
-wpewebkit (2.54.3-2) UNRELEASED; urgency=medium
+wpewebkit (2.54.4-1) UNRELEASED; urgency=medium
 
+  * New upstream release.
   * Use the default clang (23) instead of clang-22 on armhf
     (Closes: #1155401).
 
