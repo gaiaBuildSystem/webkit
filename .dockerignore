@@ -1,0 +1,4 @@
+# The image only needs debian/control; don't send the whole WebKit tree
+# as build context
+*
+!debian/control

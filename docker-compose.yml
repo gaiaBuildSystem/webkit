@@ -1,0 +1,11 @@
+services:
+  webkit:
+    image: dev-webkit-build-deb:latest
+    build:
+      context: .
+      dockerfile: Containerfile
+      args:
+        DEBIAN_SUITE: forky
+    volumes:
+      - .:/webkit
+    working_dir: /webkit
