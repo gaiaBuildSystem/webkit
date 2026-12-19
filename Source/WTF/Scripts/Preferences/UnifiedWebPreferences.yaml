@@ -5371,6 +5371,21 @@ ManagedMediaSourceNeedsAirPlay:
     WebCore:
       default: false
 
+MaskWebGLStringsEnabled:
+  type: bool
+  status: internal
+  category: privacy
+  humanReadableName: "Mask WebGL Strings"
+  humanReadableDescription: "Mask WebGL Vendor, Renderer, Shader Language Strings"
+  condition: ENABLE(WEBGL)
+  defaultValue:
+    WebKitLegacy:
+      default: false
+    WebKit:
+      default: false
+    WebCore:
+      default: false
+
 MathFontFamily:
   type: String
   status: embedder

@@ -2125,13 +2125,23 @@ WebGLAny WebGLRenderingContextBase::getParameter(GCGLenum pname)
         synthesizeGLError(GraphicsContextGL::INVALID_ENUM, "getParameter"_s, "invalid parameter name, OES_standard_derivatives not enabled"_s);
         return nullptr;
     case WebGLDebugRendererInfo::UNMASKED_RENDERER_WEBGL:
-        if (m_webglDebugRendererInfo)
+        if (m_webglDebugRendererInfo) {
+#if !PLATFORM(IOS_FAMILY)
+            if (!protect(scriptExecutionContext())->settingsValues().maskWebGLStringsEnabled)
+                return ensureNotNull(m_context->getString(GraphicsContextGL::RENDERER));
+#endif
             return "Apple GPU"_str;
+        }
         synthesizeGLError(GraphicsContextGL::INVALID_ENUM, "getParameter"_s, "invalid parameter name, WEBGL_debug_renderer_info not enabled"_s);
         return nullptr;
     case WebGLDebugRendererInfo::UNMASKED_VENDOR_WEBGL:
-        if (m_webglDebugRendererInfo)
+        if (m_webglDebugRendererInfo) {
+#if !PLATFORM(IOS_FAMILY)
+            if (!protect(scriptExecutionContext())->settingsValues().maskWebGLStringsEnabled)
+                return ensureNotNull(m_context->getString(GraphicsContextGL::VENDOR));
+#endif
             return "Apple Inc."_str;
+        }
         synthesizeGLError(GraphicsContextGL::INVALID_ENUM, "getParameter"_s, "invalid parameter name, WEBGL_debug_renderer_info not enabled"_s);
         return nullptr;
     case GraphicsContextGL::VERTEX_ARRAY_BINDING_OES: // OES_vertex_array_object
